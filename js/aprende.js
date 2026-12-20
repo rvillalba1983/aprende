@@ -3,7 +3,9 @@
  *
  * Aprende.t(plantilla, {n1: html, …})  traduce la plantilla (I18N) y pone dentro nombres de notas/acordes
  * Aprende.p(plantilla, vals, clase)     <p translate="no"> con eso (ya traducido: el traductor de la página no lo toca)
- * Aprende.leccion({id, num, titulo, resumen, pasos: [{titulo, crear(caja)}…]})
+ * Aprende.leccion({id, num, titulo, resumen, para, pasos: [{titulo, crear(caja)}…]})
+ *     para = {escena, como, podras: […], oir: {texto, fn}, vals: () => {n1…}}: ficha «¿Para qué te sirve?»
+ *     encima de los pasos (Lito, 20-dic: que se entienda la utilidad de cada tema).
  *     Cada lección se apunta en Musica.registrar y sale en la página con sus 4 pasos:
  *     Descubre · Mira y escucha · Reto · Úsalo. El paso se crea la primera vez que se abre.
  * Aprende.reto(caja, {id, rondas, pregunta(i) -> {texto, tipo:'nota'|'opcion', respuesta, opciones, sonar}})
@@ -46,7 +48,8 @@ window.Aprende = (function () {
       icono: `<span class="num-l">${L.num}</span>`,
       resumen: L.resumen,
       crear(caja) {
-        caja.innerHTML = `<div class="pasos" role="tablist"></div><div class="paneles"></div>`;
+        caja.innerHTML = `<div class="para-caja"></div><div class="pasos" role="tablist"></div><div class="paneles"></div>`;
+        if (L.para) para(caja.querySelector('.para-caja'), L.para);
         const barra = caja.querySelector('.pasos'), paneles = caja.querySelector('.paneles');
         const hechos = [];
         L.pasos.forEach((ps, i) => {
@@ -85,6 +88,28 @@ window.Aprende = (function () {
         abrir(0);
       }
     });
+  }
+
+  // ---------- ¿para qué te sirve? ----------
+  function para(caja, P) {
+    const det = document.createElement('details');
+    det.className = 'para';
+    det.open = true;
+    caja.appendChild(det);
+    function pintar() {
+      const v = P.vals ? P.vals() : null;
+      det.innerHTML = `<summary translate="no">${t('¿Para qué te sirve?')}</summary>
+        <div class="para-cuerpo">
+          <div class="para-b escena"><h4 translate="no">${t('Te pasa esto')}</h4>${p(P.escena, v)}</div>
+          <div class="para-b como"><h4 translate="no">${t('Piénsalo así')}</h4>${p(P.como, v)}</div>
+          <div class="para-b podras"><h4 translate="no">${t('Cuando acabes podrás')}</h4><ul translate="no">${P.podras.map(x => `<li>${t(x, v)}</li>`).join('')}</ul></div>
+        </div>
+        ${P.oir ? `<div class="para-oir"><button type="button" class="boton">▶ <span translate="no">${t('Escúchalo')}</span></button>${p(P.oir.texto, v)}</div>` : ''}`;
+      const b = det.querySelector('.para-oir .boton');
+      if (b) b.addEventListener('click', () => P.oir.fn());
+    }
+    pintar();
+    M.on('notacion', pintar);
   }
 
   // ---------- reto ----------
@@ -290,6 +315,18 @@ window.Aprende = (function () {
   // ---------- utilidades para las lecciones ----------
   function azar(n) { return Math.floor(Math.random() * n); }
   function mezclar(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = azar(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; }
+  // acordes rasgueados uno tras otro (para los «Escúchalo»): [[pc, q]…], segundos entre acordes
+  function acordes(lista, paso) {
+    const t0 = M.ctx().currentTime + 0.05;
+    lista.forEach((a, i) => window.Guitarra.rasguear(window.Guitarra.postura(a[0], a[1]), { t: t0 + i * (paso || 0.9), vol: 0.28 }));
+  }
+  // notas una tras otra: [[midi, segundos]…]
+  function frase(lista, o) {
+    o = o || {};
+    let tt = (o.t || M.ctx().currentTime + 0.05);
+    lista.forEach(([m, d]) => { if (m != null) window.Guitarra.pulsar(m, { t: tt, vol: o.vol || 0.4, dur: Math.max(0.8, d * 2) }); tt += d; });
+    return tt;
+  }
   function boton(html, fn, clase) { const b = M.el(`<button type="button" class="boton ${clase || ''}">${html}</button>`); b.addEventListener('click', fn); return b; }
   // repinta los nombres de nota cuando se cambia Do Re Mi / C D E
   function alCambiarNotacion(fn) { M.on('notacion', fn); }
@@ -297,5 +334,5 @@ window.Aprende = (function () {
   // ?tono=0…11 (desde Directo, «¿Por qué suena así?»): la lección de la figura se abre en ese tono
   const tonoPedido = (() => { const v = window.Enlaces && Enlaces.recibir ? Enlaces.recibir('tono') : null; const n = parseInt(v, 10); return n >= 0 && n < 12 ? n : null; })();
 
-  return { tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
+  return { acordes, frase, tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
 })();
