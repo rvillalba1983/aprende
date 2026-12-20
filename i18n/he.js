@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "מז'ור, מינור{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "מהו צעד אחד משמאל ל-{n1} במעגל? (רביעית גבוה יותר)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "איזה תו נשמע בהרמונית בלחצן {n1} על מיתר {n2}?",
-"Úsalo": "השתמש בו"
+"Úsalo": "השתמש בו",
+"Llévalo al resto del kit": "קחו את זה לשאר הערכה",
+"Armonía en Directo": "הרמוניה ב-Directo",
+"Metrónomo a este tempo": "מטרונום בקצב הזה",
+"Bordón en Afina": "מזל\"ט בעפינה"
 });

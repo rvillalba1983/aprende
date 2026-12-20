@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "အဓိက၊ အငယ်{n1} မလား။",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "စက်ဝိုင်းရှိ {n1} ၏ ဘယ်ဘက်သို့ ခြေတစ်လှမ်းက ဘာလဲ။ (စတုတ္ထအဆင့်မြင့်)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "{n2} တွင် fret {n1} တွင် မည်သည့်မှတ်စုသည် အသံထွက်သနည်း။",
-"Úsalo": "အသုံးပြုပါ။"
+"Úsalo": "အသုံးပြုပါ။",
+"Llévalo al resto del kit": "ကျန်တဲ့ကိရိယာတွေဆီ ယူသွားပါ",
+"Armonía en Directo": "Directo ထဲက ဟာမိုနီ",
+"Metrónomo a este tempo": "ဤအမြန်နှုန်းဖြင့် မက်ထရိုနုမ်",
+"Bordón en Afina": "Afina ရှိ Drone"
 });

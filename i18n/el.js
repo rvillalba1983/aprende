@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Ταγματάρχης, δευτερεύων{n1};",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Τι είναι ένα βήμα στα αριστερά του {n1} στον κύκλο; (ένα τέταρτο υψηλότερο)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Ποια νότα ακούγεται στην αρμονική στο τάστα {n1} στη χορδή {n2};",
-"Úsalo": "Χρησιμοποιήστε το"
+"Úsalo": "Χρησιμοποιήστε το",
+"Llévalo al resto del kit": "Πάρ’ το στο υπόλοιπο κιτ",
+"Armonía en Directo": "Αρμονία στο Directo",
+"Metrónomo a este tempo": "Μετρονόμος σε αυτό το τέμπο",
+"Bordón en Afina": "Drone στην Αφίνα"
 });

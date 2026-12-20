@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Мажор, минор{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Что находится на один шаг левее {n1} на окружности? (на четвертую выше)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Какая нота звучит в гармонике на ладу {n1} струны {n2}?",
-"Úsalo": "Используйте это"
+"Úsalo": "Используйте это",
+"Llévalo al resto del kit": "Возьмите это в остальной набор",
+"Armonía en Directo": "Гармония в Directo",
+"Metrónomo a este tempo": "Метроном в этом темпе",
+"Bordón en Afina": "Дрон в Афине"
 });

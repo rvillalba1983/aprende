@@ -231,3 +231,9 @@ b { font-weight: 700; }
 .aviso.ver { opacity: 1; transform: translate(-50%, 0); }
 [dir="rtl"] .dibujo-hero { right: auto; left: 10px; }
 [dir="rtl"] .rueda-b { text-align: right; }
+
+/* Llevar la rueda al resto del kit (20-dic) */
+.ruedas-kit { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--borde, rgba(128,128,128,.4)); }
+.ruedas-kit .kit-t { margin: 0 0 8px; font-size: .88rem; opacity: .75; }
+.ruedas-kit .kit-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.ruedas-kit .kit-b .boton { text-decoration: none; }

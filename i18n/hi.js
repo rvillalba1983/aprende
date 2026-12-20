@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "प्रमुख, लघु{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "वृत्त पर {n1} के बाईं ओर एक कदम क्या है? (एक चौथाई अधिक)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "स्ट्रिंग {n2} पर फ्रेट {n1} पर हार्मोनिक में कौन सा स्वर बजता है?",
-"Úsalo": "इसका प्रयोग करें"
+"Úsalo": "इसका प्रयोग करें",
+"Llévalo al resto del kit": "इसे बाकी किट में ले जाएँ",
+"Armonía en Directo": "Directo में हार्मनी",
+"Metrónomo a este tempo": "इस टेम्पो पर मेट्रोनोम",
+"Bordón en Afina": "अफ़ीना में ड्रोन"
 });

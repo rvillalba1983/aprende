@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "بڑا، معمولی{n1}؟",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "دائرے پر {n1} کے بائیں طرف ایک قدم کیا ہے؟ (چوتھا اونچا)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "سٹرنگ {n2} پر fret {n1} پر ہارمونک میں کون سا نوٹ سنتا ہے؟",
-"Úsalo": "اسے استعمال کریں۔"
+"Úsalo": "اسے استعمال کریں۔",
+"Llévalo al resto del kit": "اسے باقی کٹ میں لے جائیں",
+"Armonía en Directo": "Directo میں ہم آہنگی",
+"Metrónomo a este tempo": "اس رفتار پر میٹرونوم",
+"Bordón en Afina": "عفینا میں ڈرون"
 });

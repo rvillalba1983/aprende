@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Mayor, kiçik{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Dairədə {n1}-dən solda bir addım nədir? (dördüncü daha yüksək)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Hansı not {n2} sətirində {n1} ladda harmonikdə səslənir?",
-"Úsalo": "İstifadə edin"
+"Úsalo": "İstifadə edin",
+"Llévalo al resto del kit": "Digər alətlərə apar",
+"Armonía en Directo": "Directo-da harmoniya",
+"Metrónomo a este tempo": "Bu tempdə metronom",
+"Bordón en Afina": "Afinada dron"
 });

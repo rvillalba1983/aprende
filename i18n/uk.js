@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Головний, другорядний{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Що на один крок ліворуч від {n1} у колі? (на четверту частину вище)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Яка нота звучить у гармоніці на ладу {n1} струни {n2}?",
-"Úsalo": "Використовуйте це"
+"Úsalo": "Використовуйте це",
+"Llévalo al resto del kit": "Візьміть це в решту набору",
+"Armonía en Directo": "Гармонія в Directo",
+"Metrónomo a este tempo": "Метроном у цьому темпі",
+"Bordón en Afina": "Дрон в Афіні"
 });

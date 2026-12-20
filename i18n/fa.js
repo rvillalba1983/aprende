@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "عمده، فرعی{n1}؟",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "یک قدم در سمت چپ {n1} در دایره چیست؟ (یک چهارم بالاتر)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "کدام نت در هارمونیک در فرت {n1} روی سیم {n2} به صدا در می آید؟",
-"Úsalo": "از آن استفاده کنید"
+"Úsalo": "از آن استفاده کنید",
+"Llévalo al resto del kit": "آن را به بقیهٔ ابزارها ببر",
+"Armonía en Directo": "هارمونی در Directo",
+"Metrónomo a este tempo": "مترونوم با این تمپو",
+"Bordón en Afina": "پهپاد در افینا"
 });

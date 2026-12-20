@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "ዋና፣ ትንሽ{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "በክበቡ ላይ ከ{n1} በስተግራ አንድ እርምጃ ምንድን ነው? (አራተኛው ከፍ ያለ)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "በፍሬት {n1} በstring {n2} ላይ በሀርሞኒክ ውስጥ የትኛው ማስታወሻ ይሰማል?",
-"Úsalo": "ተጠቀምበት"
+"Úsalo": "ተጠቀምበት",
+"Llévalo al resto del kit": "ወደ ሌሎቹ መሣሪያዎች ውሰደው",
+"Armonía en Directo": "ሃርሞኒ በዲሬክቶ",
+"Metrónomo a este tempo": "ሜትሮኖም በዚህ ፍጥነት",
+"Bordón en Afina": "ድሮን በአፊና።"
 });

@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Major, vedlejší{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Co je jeden krok vlevo od {n1} v kruhu? (o čtvrtinu vyšší)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Která nota zní v harmonickém na pražci {n1} na struně {n2}?",
-"Úsalo": "Použijte to"
+"Úsalo": "Použijte to",
+"Llévalo al resto del kit": "Vezmi to do zbytku sady",
+"Armonía en Directo": "Harmonie v Directo",
+"Metrónomo a este tempo": "Metronom v tomto tempu",
+"Bordón en Afina": "Dron v Afině"
 });

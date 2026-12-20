@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Nagusia, txikia{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Zer dago zirkuluan {n1}-ren ezkerreko urrats bat? (laugarren bat gorago)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Zein nota entzuten da harmonikoan {n1} sokako {n2} trastean?",
-"Úsalo": "Erabili"
+"Úsalo": "Erabili",
+"Llévalo al resto del kit": "Eraman kiteko gainerakora",
+"Armonía en Directo": "Harmonia Directon",
+"Metrónomo a este tempo": "Metronomoa tempo honetan",
+"Bordón en Afina": "Drone Afinan"
 });

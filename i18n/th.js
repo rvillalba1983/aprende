@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "เมเจอร์, ไมเนอร์{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "ก้าวหนึ่งทางซ้ายของ {n1} บนวงกลมคืออะไร? (สูงกว่าหนึ่งในสี่)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "โน้ตตัวใดที่ฟังเป็นฮาร์โมนิคที่เฟรต {n1} บนสาย {n2}",
-"Úsalo": "ใช้มัน"
+"Úsalo": "ใช้มัน",
+"Llévalo al resto del kit": "เอาไปใช้กับส่วนอื่นของชุดเครื่องมือ",
+"Armonía en Directo": "ฮาร์โมนีใน Directo",
+"Metrónomo a este tempo": "เมโทรนอมที่จังหวะนี้",
+"Bordón en Afina": "โดรนในอาฟีน่า"
 });

@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Isi, obere{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Kedu otu nzọụkwụ n'aka ekpe nke {n1} na okirikiri? (nke anọ dị elu)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Kedu ndetu na-ada na harmonic na fret {n1} na eriri {n2}?",
-"Úsalo": "Jiri ya"
+"Úsalo": "Jiri ya",
+"Llévalo al resto del kit": "Were ya gaa n’ihe ndị ọzọ",
+"Armonía en Directo": "Ndakọrịta na Directo",
+"Metrónomo a este tempo": "Metronome n’ọsọ a",
+"Bordón en Afina": "Drone na Afina"
 });

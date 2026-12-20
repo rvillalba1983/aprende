@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "رئيسي، قاصر{n1}؟",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "ما المسافة التي تقع على يسار {n1} في الدائرة؟ (الرابعة أعلى)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "ما هي النغمة التي تظهر في النغمة التوافقية عند الحنق {n1} على السلسلة {n2}؟",
-"Úsalo": "استخدمه"
+"Úsalo": "استخدمه",
+"Llévalo al resto del kit": "خذه إلى بقية الأدوات",
+"Armonía en Directo": "الهارمونية في Directo",
+"Metrónomo a este tempo": "المترونوم بهذه السرعة",
+"Bordón en Afina": "طائرة بدون طيار في أفينا"
 });

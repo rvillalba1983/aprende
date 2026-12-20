@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Őrnagy, kiskorú{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Mi van egy lépéssel balra a körön lévő {n1}-től? (egy negyeddel magasabb)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Melyik hang hangzik a harmonikusban az {n2} húron lévő {n1} fret-nél?",
-"Úsalo": "Használd"
+"Úsalo": "Használd",
+"Llévalo al resto del kit": "Vidd tovább a készlet többi részébe",
+"Armonía en Directo": "Harmónia a Directóban",
+"Metrónomo a este tempo": "Metronóm ezen a tempón",
+"Bordón en Afina": "Drón Afinában"
 });

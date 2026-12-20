@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Mayor, kichik{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Doiradagi {n1} dan chapga bir qadam qancha? (to'rtinchi yuqori)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Qaysi nota {n2} qatoridagi {n1} perda garmonikada jaranglaydi?",
-"Úsalo": "Undan foydalaning"
+"Úsalo": "Undan foydalaning",
+"Llévalo al resto del kit": "Qolgan to‘plamga olib boring",
+"Armonía en Directo": "Directo’da garmoniya",
+"Metrónomo a este tempo": "Shu temp bilan metronom",
+"Bordón en Afina": "Afinadagi dron"
 });

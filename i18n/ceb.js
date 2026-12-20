@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Major, minor{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Unsa ang usa ka lakang sa wala sa {n1} sa lingin? (usa ka ikaupat nga mas taas)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Unsang nota ang motingog sa harmonic sa fret {n1} sa string {n2}?",
-"Úsalo": "Gamita kini"
+"Úsalo": "Gamita kini",
+"Llévalo al resto del kit": "Dad-a sa ubang kit",
+"Armonía en Directo": "Harmony sa Directo",
+"Metrónomo a este tempo": "Metronome niining tempo",
+"Bordón en Afina": "Drone sa Afina"
 });

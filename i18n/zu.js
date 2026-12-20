@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Okukhulu, okuncane{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Isiphi isinyathelo esisodwa ukuya kwesokunxele se-{n1} kumbuthano? (okwesine phezulu)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Iyiphi inothi ezwakala ku-harmonic at fret {n1} kuyunithi yezinhlamvu {n2}?",
-"Úsalo": "Yisebenzise"
+"Úsalo": "Yisebenzise",
+"Llévalo al resto del kit": "Yiyise kokunye kwekhithi",
+"Armonía en Directo": "Ukuvumelana ku-Directo",
+"Metrónomo a este tempo": "I-metronome kule ejubane",
+"Bordón en Afina": "Drone in Afina"
 });

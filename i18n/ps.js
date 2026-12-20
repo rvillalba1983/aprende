@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "لوی، کوچنی{n1}؟",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "په دایره کې د {n1} کیڼ اړخ ته یو ګام څه شی دی؟ (څلورم لوړ)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "کوم نوټ په هارمونیک کې په فریټ {n1} په تار {n2} کې غږیږي؟",
-"Úsalo": "وکاروئ"
+"Úsalo": "وکاروئ",
+"Llévalo al resto del kit": "دا پاتې کټ ته یوسئ",
+"Armonía en Directo": "په Directo کې هارمونی",
+"Metrónomo a este tempo": "پدې تمپو میټرونوم",
+"Bordón en Afina": "ډرون په افینا کې"
 });
