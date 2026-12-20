@@ -31,6 +31,13 @@
   A.leccion({
     id: 'quintas', num: 1, titulo: 'El círculo de quintas',
     resumen: 'No es un dibujo para memorizar: ya lo tienes en las cuerdas y en una postura de dos dedos.',
+    para: {
+      escena: 'Estás acompañando y alguien dice que la canción va en {n1}. Sin el círculo pruebas acordes a ciegas; con él sabes al momento los seis acordes que casi seguro van a sonar.',
+      como: 'Piénsalo como el mapa de un barrio: las tonalidades vecinas comparten casi todas las calles. Mudarte a la de al lado solo cambia una nota.',
+      podras: ['Adivinar los acordes de una canción antes de oírlos todos.', 'Saber a qué tono saltar a mitad de canción sin que chirríe.', 'Encontrar la quinta de cualquier nota sin pensar: una cuerda más y dos trastes.'],
+      oir: { texto: 'Cuatro acordes vecinos en el círculo ({n2}, {n3}, {n4}, {n5}) y, al final, uno que vive en la otra punta ({n6}). Notarás cuál sobra.', fn: () => A.acordes([[2, ''], [7, ''], [11, 'm'], [9, ''], [8, '']], 0.95) },
+      vals: () => ({ n1: N(2), n2: AC(2, ''), n3: AC(7, ''), n4: AC(11, 'm'), n5: AC(9, ''), n6: AC(8, '') })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Las cuerdas de tu guitarra ya son un trozo del círculo. Toca al aire las cuatro más graves, de la 6ª a la 3ª: {n1}, {n2}, {n3} y {n4}.', { n1: N(4), n2: N(9), n3: N(2), n4: N(7) }));
@@ -155,6 +162,13 @@
   A.leccion({
     id: 'acorde', num: 2, titulo: 'Cómo se forma un acorde',
     resumen: 'Un acorde es una escala tocada saltando una nota. Con eso salen los siete acordes de cualquier tono.',
+    para: {
+      escena: 'Te sabes la postura de {n1} de memoria, pero te piden un acorde que no conoces, o se te olvida una postura, y te quedas en blanco.',
+      como: 'La escala es una escalera y el acorde es subirla de dos en dos. No hace falta memorizar cada acorde: basta con saber saltar.',
+      podras: ['Construir cualquier acorde aunque nunca hayas visto su postura.', 'Saber qué siete acordes caben en una tonalidad y cuáles no.', 'Entender por qué en una postura se repiten notas y se puede quitar alguna.'],
+      oir: { texto: 'La escala de {n1} entera y luego solo sus notas 1, 3 y 5: el acorde sale solo.', fn: () => { const tt = A.frase([[48, .26], [50, .26], [52, .26], [53, .26], [55, .26], [57, .26], [59, .26], [60, .5]]); A.frase([[48, .45], [52, .45], [55, .6]], { t: tt + 0.3 }); } },
+      vals: () => ({ n1: N(0) })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Esta es la escala de {n1} en la primera posición. Escúchala y luego pulsa <b>Salta una</b>: toma una nota, salta la siguiente, toma la otra, salta, toma.', { n1: N(0) }));
@@ -264,6 +278,13 @@
   A.leccion({
     id: 'relativo', num: 3, titulo: 'El relativo menor',
     resumen: 'Las mismas siete notas con otra casa. Y en el mástil está a tres trastes.',
+    para: {
+      escena: 'Dos canciones usan los mismos acordes y una suena alegre y la otra triste. O te piden tocar algo en menor y no sabes por dónde empezar.',
+      como: 'Es la misma casa con la entrada por otra fachada: los mismos muebles (las siete notas), pero entras por otro sitio y todo se ve distinto.',
+      podras: ['Pasar una idea de mayor a menor sin aprender otra escala.', 'Saber qué escala usar en un solo en menor si te sabes la mayor, y al revés.', 'Encontrar el relativo en el mástil al momento: tres trastes más abajo.'],
+      oir: { texto: 'Primero con la casa en {n1}, luego con la casa en {n2}. Son las mismas notas y cambia el ánimo.', fn: () => A.acordes([[0, ''], [5, ''], [7, ''], [0, ''], [9, 'm'], [2, 'm'], [4, 'm'], [9, 'm']], 0.8) },
+      vals: () => ({ n1: AC(0, ''), n2: AC(9, 'm') })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Vas a oír las mismas siete notas dos veces. Primero con un bordón de {n1} sonando debajo, luego con un bordón de {n2}. Escucha cómo cambia el ánimo.', { n1: N(0), n2: N(9) }));
@@ -277,7 +298,7 @@
           if (bordon) bordon.parar();
           marcar(casa);
           const base = casa === 0 ? 48 : 45;
-          bordon = Sintes.tanpura([M.notas.frec(base - 12, 440), M.notas.frec(base - 5, 440), M.notas.frec(base, 440)], { vol: 0.3, ciclo: 2.4 });
+          bordon = G.bordon([base - 12, base - 5, base], { vol: 0.3, ciclo: 2.4 });
           await espera(900);
           const pcs = MAYOR.map(i => i);
           const desde = pcs.indexOf(casa);
@@ -366,6 +387,13 @@
   A.leccion({
     id: 'armonicos', num: 4, titulo: 'Los armónicos construyen el acorde',
     resumen: 'Dentro de cada cuerda que tocas ya suena un acorde mayor. La guitarra lo enseña sola.',
+    para: {
+      escena: 'Afinas tocando armónicos sin saber por qué funciona, o te preguntas por qué un acorde mayor suena tan natural.',
+      como: 'Cada cuerda es como una muñeca rusa: dentro de su nota caben otras más pequeñas, y juntas forman un acorde mayor.',
+      podras: ['Sacar armónicos en los trastes 12, 7, 5 y 4 sabiendo qué nota da cada uno.', 'Afinar por armónicos entendiendo lo que haces.', 'Usar armónicos como adorno al final de una falseta o de una canción.'],
+      oir: { texto: 'Los armónicos de la 6ª cuerda en los trastes 12, 7, 5 y 4: {n1}, {n2}, {n3} y {n4}. Un acorde escondido en una sola cuerda.', fn: () => { const t0 = M.ctx().currentTime + 0.05; [52, 59, 64, 68].forEach((m, i) => G.armonico(m, { t: t0 + i * 0.6 })); } },
+      vals: () => ({ n1: N(4), n2: N(11), n3: N(4), n4: N(8, false) })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Apoya un dedo muy suave sobre la cuerda, justo encima del traste (sin apretar), pulsa y suelta. No suena la nota del traste: suena un armónico. Prueba en la 6ª cuerda en los trastes 12, 7, 5 y 4.'));

@@ -15,6 +15,13 @@
   A.leccion({
     id: 'tercera', num: 5, titulo: 'La tercera, interruptor del ánimo',
     resumen: 'Una sola nota, un traste, cambia el acorde de alegre a triste. Y en las ruedas se usa para dar color.',
+    para: {
+      escena: 'Quieres que un trozo suene más triste o más luminoso y no sabes qué tocar. O ves {n1} y {n2} en la misma canción y no entiendes qué cambia.',
+      como: 'Es el interruptor de la luz de una habitación: un solo dedo, un solo traste, y cambia el ánimo de todo.',
+      podras: ['Pasar cualquier acorde de mayor a menor moviendo un dedo.', 'Saber qué dedo de tu postura lleva la tercera.', 'Meter un acorde menor donde tocaba mayor para dar emoción a un estribillo.'],
+      oir: { texto: '{n3}, {n4}, {n3}, {n4}: solo se mueve una nota, un traste.', fn: () => A.acordes([[4, ''], [4, 'm'], [4, ''], [4, 'm']], 1.1) },
+      vals: () => ({ n1: AC(2, 'm'), n2: AC(2, ''), n3: AC(4, ''), n4: AC(4, 'm') })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Toca estas posturas de siempre y cambia de mayor a menor. Mira qué dedo se mueve.'));
@@ -116,6 +123,13 @@
   A.leccion({
     id: 'dominante', num: 6, titulo: 'El muelle de la dominante',
     resumen: 'Dos notas apretadas que se sueltan moviéndose un traste. Eso es la tensión y el reposo.',
+    para: {
+      escena: 'Notas que hay acordes que piden volver a casa y otros que descansan. O quieres terminar una canción y tu final no suena a final.',
+      como: 'Es un muelle: lo aprietas (la dominante) y al soltarlo todo vuelve a su sitio (la casa). Esa tensión es lo que hace que la música avance.',
+      podras: ['Cerrar una canción o una frase con un final que suene a final.', 'Preparar la llegada a cualquier acorde poniendo delante su dominante.', 'Saber qué nota tira hacia casa y adónde quiere caer.'],
+      oir: { texto: 'Primero {n1} y se queda colgado. Luego {n1} y {n2}: el muelle se suelta.', fn: () => { A.acordes([[7, '7']]); setTimeout(() => A.acordes([[7, '7'], [0, '']], 1.1), 2300); } },
+      vals: () => ({ n1: AC(7, '7'), n2: AC(0, '') })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Toca {n1}. Dentro hay dos notas que se llevan mal: {n2} (2ª cuerda al aire) y {n3} (1ª cuerda, traste 1). Escúchalas solas.', { n1: AC(7, '7'), n2: N(11), n3: N(5) }));
@@ -228,6 +242,13 @@
   A.leccion({
     id: 'figura', num: 7, titulo: 'Una canción es una figura',
     resumen: 'Los acordes de una canción son números, y en el mástil forman un dibujo. Mueve el dibujo y cambias de tono.',
+    para: {
+      escena: 'La persona que canta te pide subir o bajar el tono y tienes que reescribir todos los acordes. O pones la cejilla sin saber en qué tono acabas.',
+      como: 'Una canción es un dibujo, no una lista de nombres: si mueves el dibujo entero por el mástil, es la misma canción en otro tono.',
+      podras: ['Cambiar una canción de tono en segundos.', 'Saber en qué traste poner la cejilla para que alguien cante cómodo.', 'Hablar de acordes por números (I, IV, V) como hacen los músicos que tocan juntos.'],
+      oir: { texto: 'La misma figura dos veces: primero en {n1} y luego dos trastes más arriba, en {n2}. Suena a la misma canción.', fn: () => A.acordes([[0, ''], [7, ''], [9, 'm'], [5, ''], [2, ''], [9, ''], [11, 'm'], [7, '']], 0.8) },
+      vals: () => ({ n1: N(0), n2: N(2) })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Esta rueda tiene cuatro acordes. Mira dónde caen sus bajos, en la 6ª y la 5ª cuerda: forman una figura. Muévela entera, traste a traste.'));
@@ -345,6 +366,13 @@
   A.leccion({
     id: 'modo-mi', num: 8, titulo: 'La casa con la puerta a un traste',
     resumen: 'El modo de Mi flamenco: la casa es Mi y la puerta está un solo traste por encima.',
+    para: {
+      escena: 'Tocas la cadencia andaluza o un compás por arriba y suena a flamenco, pero no sabes qué notas usar para inventarte una falseta.',
+      como: 'Una casa con la puerta a un traste: la nota de arriba, pegadita, siempre quiere caer en la casa. Ese medio tono es el quejío de la guitarra.',
+      podras: ['Saber qué notas usar en tus falsetas por arriba y por medio.', 'Entender por qué la cadencia andaluza acaba en un acorde mayor.', 'Llevar el sonido flamenco a otros tonos con la cejilla.'],
+      oir: { texto: 'La puerta, {n1}, cae en la casa, {n2}. Y luego la cadencia andaluza entera.', fn: () => A.acordes([[5, ''], [4, ''], [9, 'm'], [7, ''], [5, ''], [4, '']], 1.0) },
+      vals: () => ({ n1: AC(5, ''), n2: AC(4, '') })
+    },
     pasos: [
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Con un bordón de {n1} sonando, toca la 6ª cuerda al aire ({n1}) y en el traste 1 ({n2}), una y otra vez. Ese medio tono que cae sobre la casa es lo que suena a flamenco.', { n1: N(4), n2: N(5) }));
@@ -356,7 +384,7 @@
         f.appendChild(boton('▶ <span>Puerta y casa</span>', async () => {
           parar();
           m.marcar([{ c: 6, t: 0, texto: G.nombreNota(40), clase: 'casa', relleno: true }, { c: 6, t: 1, texto: G.nombreNota(41), clase: 'puerta' }]);
-          bordon = Sintes.tanpura([M.notas.frec(40, 440), M.notas.frec(47, 440), M.notas.frec(52, 440)], { vol: 0.28, ciclo: 2.4 });
+          bordon = G.bordon([40, 47, 52], { vol: 0.28, ciclo: 2.4 });
           await espera(700);
           for (const mm of [41, 40, 41, 40, 41, 41, 40]) { G.pulsar(mm + 12); m.destello(6, mm - 40); await espera(mm === 41 ? 380 : 700); }
           setTimeout(parar, 1500);
@@ -366,7 +394,7 @@
           parar();
           const ESC = [[6, 0], [6, 1], [6, 3], [6, 4], [5, 0], [5, 2], [5, 3], [4, 0], [4, 2]];
           m.marcar(ESC.map(([c, tr]) => { const pc = mod(G.midi(c, tr)); return { c, t: tr, texto: G.nombreNota(pc, false), clase: pc === 4 ? 'casa' : pc === 5 ? 'puerta' : (pc === 7 || pc === 8) ? 'interruptor' : 'luz' }; }));
-          bordon = Sintes.tanpura([M.notas.frec(40, 440), M.notas.frec(47, 440)], { vol: 0.25, ciclo: 2.4 });
+          bordon = G.bordon([40, 47], { vol: 0.25, ciclo: 2.4 });
           await espera(600);
           for (const [c, tr] of ESC) { G.pulsar(G.midi(c, tr)); m.destello(c, tr); await espera(360); }
           setTimeout(parar, 1200);
