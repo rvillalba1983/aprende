@@ -1,0 +1,283 @@
+/*
+ * aprende.js — Aprende: el armazón de las lecciones vivas (nivel 3).
+ *
+ * Aprende.t(plantilla, {n1: html, …})  traduce la plantilla (I18N) y pone dentro nombres de notas/acordes
+ * Aprende.p(plantilla, vals, clase)     <p translate="no"> con eso (ya traducido: el traductor de la página no lo toca)
+ * Aprende.leccion({id, num, titulo, resumen, pasos: [{titulo, crear(caja)}…]})
+ *     Cada lección se apunta en Musica.registrar y sale en la página con sus 4 pasos:
+ *     Descubre · Mira y escucha · Reto · Úsalo. El paso se crea la primera vez que se abre.
+ * Aprende.reto(caja, {id, rondas, pregunta(i) -> {texto, tipo:'nota'|'opcion', respuesta, opciones, sonar}})
+ *     Preguntas con respuesta tocando la guitarra (micrófono) o pulsando. Guarda la nota de la lección.
+ * Aprende.ruedas(caja, {ruedas:[{nombre, acordes:[[pc, q]…], nota}], alAcorde(acorde, i, rueda), tempo})
+ *     Botones de ruedas de acordes que suenan en bucle y avisan de cada acorde.
+ * Aprende.progreso: get(id) -> {aciertos, de} | null
+ */
+window.Aprende = (function () {
+  'use strict';
+  const M = window.Musica, G = window.Guitarra;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function t(pl, vals) {
+    let s = (window.I18N && I18N.t) ? I18N.t(pl) : pl;
+    if (vals) s = s.replace(/\{(n\d+)\}/g, (m, k) => vals[k] != null ? vals[k] : m);
+    return s;
+  }
+  const p = (pl, vals, clase) => `<p translate="no" class="${clase || ''}">${t(pl, vals)}</p>`;
+
+  // ---------- progreso ----------
+  const progreso = {
+    todo() { return M.ajustes.get('progreso-lecciones', {}); },
+    get(id) { return progreso.todo()[id] || null; },
+    set(id, aciertos, de) {
+      const tdo = progreso.todo();
+      const antes = tdo[id];
+      if (!antes || aciertos >= antes.aciertos) tdo[id] = { aciertos, de, cuando: Date.now() };
+      M.ajustes.set('progreso-lecciones', tdo);
+      M.emitir('progreso', { id });
+    }
+  };
+
+  // ---------- lección ----------
+  const PASOS = ['Descubre', 'Mira y escucha', 'Reto', 'Úsalo'];
+  function leccion(L) {
+    M.registrar({
+      id: L.id,
+      titulo: L.titulo,
+      icono: `<span class="num-l">${L.num}</span>`,
+      resumen: L.resumen,
+      crear(caja) {
+        caja.innerHTML = `<div class="pasos" role="tablist"></div><div class="paneles"></div>`;
+        const barra = caja.querySelector('.pasos'), paneles = caja.querySelector('.paneles');
+        const hechos = [];
+        L.pasos.forEach((ps, i) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'paso-b'; b.setAttribute('role', 'tab');
+          b.innerHTML = `<span class="n">${i + 1}</span><span class="tit">${ps.titulo || PASOS[i]}</span>`;
+          barra.appendChild(b);
+          const pan = document.createElement('div');
+          pan.className = 'panel'; pan.setAttribute('role', 'tabpanel'); pan.hidden = true;
+          paneles.appendChild(pan);
+          b.addEventListener('click', () => abrir(i));
+        });
+        function abrir(i) {
+          barra.querySelectorAll('.paso-b').forEach((b, k) => { b.classList.toggle('activo', k === i); b.setAttribute('aria-selected', k === i); });
+          paneles.querySelectorAll('.panel').forEach((pn, k) => { pn.hidden = k !== i; });
+          const pan = paneles.children[i];
+          if (!hechos[i]) {
+            hechos[i] = true;
+            try { L.pasos[i].crear(pan); } catch (e) { console.error(e); pan.innerHTML = '<p class="nota">No se pudo cargar este paso en este navegador.</p>'; }
+            if (i < L.pasos.length - 1) {
+              const sig = M.el(`<div class="siguiente"><button type="button" class="boton" translate="no">${t('Siguiente paso')}: ${t(L.pasos[i + 1].titulo || PASOS[i + 1])} →</button></div>`);
+              sig.querySelector('button').addEventListener('click', () => { abrir(i + 1); barra.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+              pan.appendChild(sig);
+            }
+          }
+        }
+        function marca() {
+          const pr = progreso.get(L.id);
+          const b = barra.children[2];
+          if (b) b.classList.toggle('superado', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
+          const ind = document.querySelector(`#indice a[href="#h-${L.id}"]`);
+          if (ind) ind.classList.toggle('hecha', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
+        }
+        M.on('progreso', d => { if (d.id === L.id) marca(); });
+        setTimeout(marca, 0);
+        abrir(0);
+      }
+    });
+  }
+
+  // ---------- reto ----------
+  function reto(caja, R) {
+    const N = R.rondas || 5;
+    caja.insertAdjacentHTML('beforeend', `
+      <div class="reto">
+        <div class="reto-cab">
+          <ol class="rondas" aria-label="Rondas">${'<li></li>'.repeat(N)}</ol>
+          <button type="button" class="boton micro" aria-pressed="false">🎤 <span>Responder tocando la guitarra</span></button>
+        </div>
+        <div class="reto-cuerpo">
+          <div class="pregunta" translate="no"></div>
+          <div class="reto-acciones"><button type="button" class="boton otra-vez" hidden>🔊 <span>Oír otra vez</span></button></div>
+          <div class="respuestas"></div>
+          <p class="veredicto" translate="no" aria-live="polite"></p>
+          <div class="reto-fin" hidden></div>
+        </div>
+        <button type="button" class="boton empezar">Empezar el reto</button>
+      </div>`);
+    const caj = caja.querySelector('.reto:last-of-type');
+    const q = s => caj.querySelector(s);
+    const rondas = caj.querySelectorAll('.rondas li');
+    let i = 0, aciertos = 0, actual = null, esperando = false;
+    q('.reto-cuerpo').hidden = true;
+
+    function empezar() {
+      i = 0; aciertos = 0;
+      rondas.forEach(li => { li.className = ''; });
+      q('.reto-fin').hidden = true;
+      q('.empezar').hidden = true;
+      q('.reto-cuerpo').hidden = false;
+      ronda();
+    }
+    function ronda() {
+      actual = R.pregunta(i);
+      esperando = true;
+      rondas.forEach((li, k) => li.classList.toggle('ahora', k === i));
+      q('.pregunta').innerHTML = actual.texto;
+      q('.veredicto').textContent = '';
+      q('.veredicto').className = 'veredicto';
+      q('.otra-vez').hidden = !actual.sonar;
+      const resp = q('.respuestas');
+      resp.innerHTML = '';
+      if (actual.tipo === 'nota') {
+        resp.className = 'respuestas notas12';
+        for (let pc = 0; pc < 12; pc++) {
+          const b = M.el(`<button type="button" class="nota-b" translate="no">${G.nombreNota(pc, actual.bemol)}</button>`);
+          b.addEventListener('click', () => { G.pulsar(60 + pc, { vol: 0.3 }); responder(pc, b); });
+          resp.appendChild(b);
+        }
+      } else {
+        resp.className = 'respuestas opciones';
+        actual.opciones.forEach(o => {
+          const b = M.el(`<button type="button" class="opcion-b" translate="no">${o.html || t(o.texto)}</button>`);
+          b.addEventListener('click', () => responder(o.v, b));
+          resp.appendChild(b);
+        });
+      }
+      if (actual.sonar) setTimeout(actual.sonar, 250);
+    }
+    function responder(v, boton) {
+      if (!esperando) return;
+      esperando = false;
+      const bien = actual.comprobar ? actual.comprobar(v) : v === actual.respuesta;
+      if (bien) aciertos++;
+      rondas[i].className = bien ? 'bien' : 'mal';
+      if (boton) boton.classList.add(bien ? 'bien' : 'mal');
+      const ver = q('.veredicto');
+      ver.className = 'veredicto ' + (bien ? 'bien' : 'mal');
+      ver.innerHTML = bien ? t('¡Eso es!') + (actual.explicar ? ' ' + actual.explicar : '') :
+        t('Era {n1}.', { n1: actual.respuestaHtml || '' }) + (actual.explicar ? ' ' + actual.explicar : '');
+      if (actual.tipo !== 'nota') q('.respuestas').querySelectorAll('.opcion-b').forEach((b, k) => { if (actual.opciones[k].v === actual.respuesta) b.classList.add('era'); });
+      else q('.respuestas').querySelectorAll('.nota-b').forEach((b, k) => { if (actual.comprobar ? actual.comprobar(k) : k === actual.respuesta) b.classList.add('era'); });
+      setTimeout(() => {
+        i++;
+        if (i < N) ronda(); else fin();
+      }, bien ? 1300 : 2600);
+    }
+    function fin() {
+      rondas.forEach(li => li.classList.remove('ahora'));
+      progreso.set(R.id, aciertos, N);
+      const f = q('.reto-fin');
+      const superado = aciertos >= Math.ceil(N * 0.8);
+      f.innerHTML = `<p class="nota-final" translate="no"><b>${aciertos}/${N}</b> ${superado ? t('Reto superado. Lección aprendida.') : t('Casi. Repasa los pasos anteriores y vuelve a intentarlo.')}</p>`;
+      f.hidden = false;
+      q('.pregunta').innerHTML = ''; q('.respuestas').innerHTML = ''; q('.veredicto').textContent = ''; q('.otra-vez').hidden = true;
+      q('.empezar').hidden = false;
+      q('.empezar').textContent = t('Otra vez');
+      if (Oido.activo) micro(false);
+    }
+    // micrófono
+    async function micro(si) {
+      const b = q('.micro');
+      if (si) {
+        try {
+          await Oido.escuchar(n => {
+            if (!esperando || !actual) return;
+            if (actual.tipo === 'nota') {
+              const boton = q('.respuestas').children[n.pc];
+              responder(n.pc, boton);
+            } else if (actual.porNota) {
+              const o = actual.porNota(n.pc);
+              if (o != null) responder(o, null);
+            }
+            M.aviso(t('Has tocado {n1}', { n1: G.nombreNota(n.pc, actual.bemol) }), 1200);
+          });
+          b.setAttribute('aria-pressed', 'true'); b.classList.add('activo');
+        } catch (e) { M.aviso(e.message || String(e), 5000); }
+      } else {
+        Oido.parar(); b.setAttribute('aria-pressed', 'false'); b.classList.remove('activo');
+      }
+    }
+    q('.micro').addEventListener('click', () => micro(!Oido.activo));
+    M.on('oido-parado', () => { q('.micro').setAttribute('aria-pressed', 'false'); q('.micro').classList.remove('activo'); });
+    q('.empezar').addEventListener('click', empezar);
+    q('.otra-vez').addEventListener('click', () => actual && actual.sonar && actual.sonar());
+  }
+
+  // ---------- ruedas de acordes ----------
+  function ruedas(caja, o) {
+    const tempo = o.tempo || 84;
+    const cont = M.el(`<div class="ruedas"><div class="ruedas-lista"></div><div class="ruedas-sonando"><button type="button" class="boton tocar" disabled>▶ <span>Tocar</span></button><div class="fichas" translate="no"></div></div><div class="ruedas-nota"></div></div>`);
+    caja.appendChild(cont);
+    const lista = cont.querySelector('.ruedas-lista'), fichas = cont.querySelector('.fichas'), btn = cont.querySelector('.tocar'), notaR = cont.querySelector('.ruedas-nota');
+    let sel = null, sonando = false, idT = 0, paso = 0, proximo = 0;
+    o.ruedas.forEach((r, k) => {
+      const b = M.el(`<button type="button" class="rueda-b"><b>${esc(r.nombre)}</b></button>`);
+      b.addEventListener('click', () => elegir(k));
+      lista.appendChild(b);
+    });
+    function pintar(r) {
+      fichas.innerHTML = r.acordes.map((a, i) => `<button type="button" class="ficha" data-i="${i}">${a[2] ? `<small>${a[2]}</small>` : ''}${G.nombreAcorde(a[0], a[1], a[3])}</button>`).join('');
+      fichas.querySelectorAll('.ficha').forEach(f => f.addEventListener('click', () => { const i = +f.dataset.i; sonar(r, i); }));
+    }
+    function elegir(k) {
+      parar();
+      sel = o.ruedas[k];
+      lista.querySelectorAll('.rueda-b').forEach((b, i) => b.classList.toggle('activo', i === k));
+      pintar(sel);
+      notaR.innerHTML = sel.nota ? `<p translate="no">${sel.nota()}</p>` : '';
+      btn.disabled = false;
+      if (o.alElegir) o.alElegir(sel);
+    }
+    function sonar(r, i, tt) {
+      const a = r.acordes[i];
+      const ctx = M.ctx();
+      const t0 = tt || ctx.currentTime + 0.03;
+      const pos = G.postura(a[0], a[1]);
+      const negra = 60 / tempo;
+      if (tt) { G.rasguear(pos, { t: t0, vol: 0.3 }); G.rasguear(pos, { t: t0 + negra * 1.5, vol: 0.2, arriba: true }); G.rasguear(pos, { t: t0 + negra * 2, vol: 0.26 }); G.rasguear(pos, { t: t0 + negra * 3, vol: 0.2, arriba: true }); }
+      else G.rasguear(pos, { t: t0, vol: 0.3 });
+      const retraso = Math.max(0, (t0 - ctx.currentTime) * 1000);
+      setTimeout(() => {
+        fichas.querySelectorAll('.ficha').forEach((f, k) => f.classList.toggle('ahora', k === i));
+        if (o.alAcorde) o.alAcorde(a, i, r);
+      }, retraso);
+    }
+    function bucle() {
+      const ctx = M.ctx();
+      while (proximo < ctx.currentTime + 0.3) {
+        sonar(sel, paso % sel.acordes.length, proximo);
+        proximo += 4 * 60 / tempo;
+        paso++;
+      }
+      idT = setTimeout(bucle, 80);
+    }
+    function tocar() {
+      if (sonando) { parar(); return; }
+      if (!sel) return;
+      sonando = true; paso = 0; proximo = M.ctx().currentTime + 0.08;
+      btn.innerHTML = '■ <span>Parar</span>';
+      M.despierto(true);
+      bucle();
+    }
+    function parar() {
+      if (!sonando) return;
+      sonando = false; clearTimeout(idT);
+      btn.innerHTML = '▶ <span>Tocar</span>';
+      M.despierto(false);
+    }
+    btn.addEventListener('click', tocar);
+    M.on('oculta', parar);
+    if (o.ruedas.length) setTimeout(() => elegir(0), 0);
+    return { parar, elegir, refrescar: () => sel && pintar(sel) };
+  }
+
+  // ---------- utilidades para las lecciones ----------
+  function azar(n) { return Math.floor(Math.random() * n); }
+  function mezclar(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = azar(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; }
+  function boton(html, fn, clase) { const b = M.el(`<button type="button" class="boton ${clase || ''}">${html}</button>`); b.addEventListener('click', fn); return b; }
+  // repinta los nombres de nota cuando se cambia Do Re Mi / C D E
+  function alCambiarNotacion(fn) { M.on('notacion', fn); }
+
+  return { t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
+})();
