@@ -207,10 +207,24 @@ window.Aprende = (function () {
   // ---------- ruedas de acordes ----------
   function ruedas(caja, o) {
     const tempo = o.tempo || 84;
-    const cont = M.el(`<div class="ruedas"><div class="ruedas-lista"></div><div class="ruedas-sonando"><button type="button" class="boton tocar" disabled>▶ <span>Tocar</span></button><div class="fichas" translate="no"></div></div><div class="ruedas-nota"></div></div>`);
+    const cont = M.el(`<div class="ruedas"><div class="ruedas-lista"></div><div class="ruedas-sonando"><button type="button" class="boton tocar" disabled>▶ <span>Tocar</span></button><div class="fichas" translate="no"></div></div><div class="ruedas-nota"></div><div class="ruedas-kit" hidden></div></div>`);
     caja.appendChild(cont);
     const lista = cont.querySelector('.ruedas-lista'), fichas = cont.querySelector('.fichas'), btn = cont.querySelector('.tocar'), notaR = cont.querySelector('.ruedas-nota');
+    const kit = cont.querySelector('.ruedas-kit');
     let sel = null, sonando = false, idT = 0, paso = 0, proximo = 0;
+    // Llevar la rueda elegida al resto del kit (Lito, 20-dic): Armonía de Directo, bordón de Afina y metrónomo
+    function pintarKit(r) {
+      const E = window.Enlaces;
+      if (!E || !r || !r.acordes.length) { kit.hidden = true; return; }
+      const texto = r.acordes.map(a => G.nombreAcorde(a[0], a[1], a[3])).join('   ');
+      const ton = r.acordes[0][0];
+      kit.hidden = false;
+      kit.innerHTML = `<p class="kit-t" translate="no">${t('Llévalo al resto del kit')}</p><div class="kit-b">
+        <a class="boton" target="_blank" rel="noopener" translate="no" href="${esc(E.url('directo', { acordes: texto }, 'h-armonia'))}">${t('Armonía en Directo')}</a>
+        <a class="boton" target="_blank" rel="noopener" translate="no" href="${esc(E.url('afina', { nota: ((ton % 12) + 12) % 12 }, 'h-bordon'))}">${t('Bordón en Afina')}</a>
+        <button type="button" class="boton kit-metro" aria-haspopup="menu" translate="no">${t('Metrónomo a este tempo')}</button></div>`;
+      kit.querySelector('.kit-metro').addEventListener('click', e => E.menuMetronomos(e.currentTarget, tempo));
+    }
     o.ruedas.forEach((r, k) => {
       const b = M.el(`<button type="button" class="rueda-b"><b>${esc(r.nombre)}</b></button>`);
       b.addEventListener('click', () => elegir(k));
@@ -226,6 +240,7 @@ window.Aprende = (function () {
       lista.querySelectorAll('.rueda-b').forEach((b, i) => b.classList.toggle('activo', i === k));
       pintar(sel);
       notaR.innerHTML = sel.nota ? `<p translate="no">${sel.nota()}</p>` : '';
+      pintarKit(sel);
       btn.disabled = false;
       if (o.alElegir) o.alElegir(sel);
     }
@@ -269,7 +284,7 @@ window.Aprende = (function () {
     btn.addEventListener('click', tocar);
     M.on('oculta', parar);
     if (o.ruedas.length) setTimeout(() => elegir(0), 0);
-    return { parar, elegir, refrescar: () => sel && pintar(sel) };
+    return { parar, elegir, refrescar: () => { if (sel) { pintar(sel); pintarKit(sel); } } };
   }
 
   // ---------- utilidades para las lecciones ----------
@@ -279,5 +294,8 @@ window.Aprende = (function () {
   // repinta los nombres de nota cuando se cambia Do Re Mi / C D E
   function alCambiarNotacion(fn) { M.on('notacion', fn); }
 
-  return { t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
+  // ?tono=0…11 (desde Directo, «¿Por qué suena así?»): la lección de la figura se abre en ese tono
+  const tonoPedido = (() => { const v = window.Enlaces && Enlaces.recibir ? Enlaces.recibir('tono') : null; const n = parseInt(v, 10); return n >= 0 && n < 12 ? n : null; })();
+
+  return { tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
 })();

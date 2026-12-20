@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "وڏو، ننڍو{n1}؟",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "دائري تي {n1} جي کاٻي پاسي هڪ قدم ڇا آهي؟ (چوٿون اعلي)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "string {n2} تي fret {n1} تي هارمونڪ ۾ ڪهڙو نوٽ آواز اچي ٿو؟",
-"Úsalo": "ان کي استعمال ڪريو"
+"Úsalo": "ان کي استعمال ڪريو",
+"Llévalo al resto del kit": "ان کي باقي ڪٽ ڏانهن وٺي وڃو",
+"Armonía en Directo": "Directo ۾ هارموني",
+"Metrónomo a este tempo": "هن ٽيمپو تي ميٽرونوم",
+"Bordón en Afina": "ڊرون آفينا ۾"
 });

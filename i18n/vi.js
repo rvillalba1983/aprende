@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Chính, phụ{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Một bước ở bên trái của {n1} trên vòng tròn là gì? (cao hơn một phần tư)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Nốt nào vang lên trong hòa âm ở phím đàn {n1} trên dây {n2}?",
-"Úsalo": "Sử dụng nó"
+"Úsalo": "Sử dụng nó",
+"Llévalo al resto del kit": "Mang sang phần còn lại của bộ công cụ",
+"Armonía en Directo": "Hòa âm trong Directo",
+"Metrónomo a este tempo": "Máy đếm nhịp ở nhịp độ này",
+"Bordón en Afina": "Máy bay không người lái ở Afina"
 });

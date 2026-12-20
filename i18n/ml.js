@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "മേജർ, മൈനർ{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "സർക്കിളിൽ {n1}-ൻ്റെ ഇടത്തേക്കുള്ള ഒരു പടി എന്താണ്? (നാലാമത്തെ ഉയർന്നത്)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "{n2} സ്‌ട്രിംഗിലെ ഹാർമോണിക് അറ്റ് ഫ്രെറ്റ് {n1}-ൽ ഏത് കുറിപ്പാണ് മുഴങ്ങുന്നത്?",
-"Úsalo": "അത് ഉപയോഗിക്കുക"
+"Úsalo": "അത് ഉപയോഗിക്കുക",
+"Llévalo al resto del kit": "ബാക്കി കിറ്റിലേക്ക് കൊണ്ടുപോകൂ",
+"Armonía en Directo": "Directo-യിൽ ഹാർമണി",
+"Metrónomo a este tempo": "ഈ ടെമ്പോയിൽ മെട്രോനോം",
+"Bordón en Afina": "അഫിനയിലെ ഡ്രോൺ"
 });

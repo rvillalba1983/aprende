@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "మేజర్, మైనర్{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "సర్కిల్‌లో {n1}కి ఎడమవైపు ఒక అడుగు ఎంత? (నాల్గవ అధికం)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "స్ట్రింగ్ {n2}లో హార్మోనిక్ ఎట్ ఫ్రెట్ {n1}లో ఏ స్వరం వినిపిస్తుంది?",
-"Úsalo": "దాన్ని ఉపయోగించండి"
+"Úsalo": "దాన్ని ఉపయోగించండి",
+"Llévalo al resto del kit": "మిగిలిన కిట్‌కు తీసుకెళ్లండి",
+"Armonía en Directo": "Directo లో హార్మనీ",
+"Metrónomo a este tempo": "ఈ టెంపోలో మెట్రోనోమ్",
+"Bordón en Afina": "అఫినాలో డ్రోన్"
 });

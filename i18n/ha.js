@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Manyan, ƙanana{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Menene mataki ɗaya zuwa hagu na {n1} akan da'irar? (na hudu mafi girma)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Wanne bayanin kula yayi sauti a cikin jituwa a fret {n1} akan kirtani {n2}?",
-"Úsalo": "Yi amfani da shi"
+"Úsalo": "Yi amfani da shi",
+"Llévalo al resto del kit": "Ka ɗauka zuwa sauran kayan",
+"Armonía en Directo": "Jituwa a cikin Directo",
+"Metrónomo a este tempo": "Metronome a wannan saurin",
+"Bordón en Afina": "Drone a Afina"
 });

@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Binbaşı mı, küçük mü{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Çember üzerinde {n1}'in bir adım solunda nedir? (dördüncü daha yüksek)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "{n2} telindeki {n1} perdesindeki harmonikte hangi nota duyulur?",
-"Úsalo": "Kullan onu"
+"Úsalo": "Kullan onu",
+"Llévalo al resto del kit": "Setin geri kalanına götür",
+"Armonía en Directo": "Directo’da armoni",
+"Metrónomo a este tempo": "Bu tempoda metronom",
+"Bordón en Afina": "Afina'da drone"
 });

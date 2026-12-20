@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "মেজর, ছোট{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "বৃত্তে {n1} এর বাম দিকের এক ধাপ কী? (একটি চতুর্থ উচ্চতর)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "স্ট্রিং {n2}-এ fret {n1}-এ হারমোনিকের মধ্যে কোন নোট বাজে?",
-"Úsalo": "এটি ব্যবহার করুন"
+"Úsalo": "এটি ব্যবহার করুন",
+"Llévalo al resto del kit": "বাকি কিটে নিয়ে যান",
+"Armonía en Directo": "Directo-তে হারমনি",
+"Metrónomo a este tempo": "এই গতিতে মেট্রোনোম",
+"Bordón en Afina": "আফিনায় ড্রোন"
 });

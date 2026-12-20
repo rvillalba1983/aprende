@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Mkuu, mdogo{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Je, ni hatua gani moja kuelekea kushoto ya {n1} kwenye mduara? (ya nne juu)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Ni noti gani inasikika kwa sauti ya sauti katika fret {n1} kwenye kamba {n2}?",
-"Úsalo": "Itumie"
+"Úsalo": "Itumie",
+"Llévalo al resto del kit": "Peleka kwenye zana zingine za kit",
+"Armonía en Directo": "Harmonia ndani ya Directo",
+"Metrónomo a este tempo": "Metronomu kwa kasi hii",
+"Bordón en Afina": "Drone katika Afina"
 });

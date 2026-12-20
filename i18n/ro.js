@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Major, minor{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Care este un pas la stânga lui {n1} pe cerc? (o patra mai sus)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Care notă sună în armonică la fretul {n1} pe coarda {n2}?",
-"Úsalo": "Folosește-l"
+"Úsalo": "Folosește-l",
+"Llévalo al resto del kit": "Du-l în restul kitului",
+"Armonía en Directo": "Armonie în Directo",
+"Metrónomo a este tempo": "Metronom la acest tempo",
+"Bordón en Afina": "Dronă în Afina"
 });

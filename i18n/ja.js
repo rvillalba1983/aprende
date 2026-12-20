@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "メジャー、マイナー{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "円周上で {n1} の 1 つ左のステップは何ですか? (4番目に高い)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "弦 {n2} のフレット {n1} の倍音で聞こえる音はどれですか?",
-"Úsalo": "使ってください"
+"Úsalo": "使ってください",
+"Llévalo al resto del kit": "ほかのツールへ持っていく",
+"Armonía en Directo": "Directoでハーモニー",
+"Metrónomo a este tempo": "このテンポでメトロノーム",
+"Bordón en Afina": "アフィナのドローン"
 });

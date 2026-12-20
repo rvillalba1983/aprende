@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Mayor, minor{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Naon salah sahiji léngkah di kénca {n1} dina bunderan? (kaopat luhur)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Catetan mana nu hurung dina harmonik dina fret {n1} dina string {n2}?",
-"Úsalo": "Gunakeun"
+"Úsalo": "Gunakeun",
+"Llévalo al resto del kit": "Bawa ka kit sésana",
+"Armonía en Directo": "Harmoni dina Directo",
+"Metrónomo a este tempo": "Metronom dina tempo ieu",
+"Bordón en Afina": "Drone di Afina"
 });

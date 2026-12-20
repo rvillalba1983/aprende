@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Majuri, alaikäinen{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Mikä on yksi askel ympyrän kohteen {n1} vasemmalla puolella? (neljännes korkeampi)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Mikä sävel soi harmonisessa kielen {n2} fritissä {n1}?",
-"Úsalo": "Käytä sitä"
+"Úsalo": "Käytä sitä",
+"Llévalo al resto del kit": "Vie se muihin työkaluihin",
+"Armonía en Directo": "Harmonia Directossa",
+"Metrónomo a este tempo": "Metronomi tällä tempolla",
+"Bordón en Afina": "Drone Afinassa"
 });

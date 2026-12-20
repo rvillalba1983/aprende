@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Majeur, mineur{n1} ?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Qu'est-ce qu'un pas à gauche de {n1} sur le cercle ? (un quart plus haut)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Quelle note sonne dans l'harmonique à la case {n1} de la corde {n2} ?",
-"Úsalo": "Utilisez-le"
+"Úsalo": "Utilisez-le",
+"Llévalo al resto del kit": "Emporte-le dans le reste du kit",
+"Armonía en Directo": "Harmonie dans Directo",
+"Metrónomo a este tempo": "Métronome à ce tempo",
+"Bordón en Afina": "Drone à Afina"
 });

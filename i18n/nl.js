@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Majoor, klein{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Wat is één stap links van {n1} op de cirkel? (een vierde hoger)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Welke noot klinkt in de harmonische op fret {n1} op snaar {n2}?",
-"Úsalo": "Gebruik het"
+"Úsalo": "Gebruik het",
+"Llévalo al resto del kit": "Neem het mee naar de rest van de kit",
+"Armonía en Directo": "Harmonie in Directo",
+"Metrónomo a este tempo": "Metronoom in dit tempo",
+"Bordón en Afina": "Drone in Afina"
 });

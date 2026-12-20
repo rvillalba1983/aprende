@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "主要、次要{n1}？",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "圆上 {n1} 左边的一步是多少？ （第四个更高）",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "哪个音符在弦 {n2} 上的第 {n1} 品的泛音中发声？",
-"Úsalo": "使用它"
+"Úsalo": "使用它",
+"Llévalo al resto del kit": "带到工具包的其他部分",
+"Armonía en Directo": "在 Directo 里看和声",
+"Metrónomo a este tempo": "用这个速度开节拍器",
+"Bordón en Afina": "阿菲娜的无人机"
 });

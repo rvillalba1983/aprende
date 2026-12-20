@@ -232,6 +232,7 @@
       { titulo: 'Descubre', crear(caja) {
         caja.insertAdjacentHTML('beforeend', p('Esta rueda tiene cuatro acordes. Mira dónde caen sus bajos, en la 6ª y la 5ª cuerda: forman una figura. Muévela entera, traste a traste.'));
         let f = 5;
+        if (A.tonoPedido != null) for (let k = 3; k <= 12; k++) if (mod(G.AIRE[6] + k) === A.tonoPedido) f = k;
         const m = G.mastil(caja, { trastes: 14 });
         const texto = div(caja, 'explica');
         const fl = fila(caja);
@@ -260,7 +261,7 @@
         caja.insertAdjacentHTML('beforeend', p('La cejilla hace lo mismo sin pensar: mueve tus posturas fáciles enteras. Elige en qué tono suena la canción y mira con qué cejilla la tocas.'));
         const sel = div(caja, 'notas12 tonos12');
         const tabla = div(caja, 'tabla-cejilla');
-        let ton = 10;
+        let ton = A.tonoPedido != null ? A.tonoPedido : 10;
         for (let pc = 0; pc < 12; pc++) {
           const b = M.el(`<button type="button" class="nota-b" translate="no">${G.nombreNota(pc, bemolTon(pc))}</button>`);
           b.addEventListener('click', () => { ton = pc; pintar(); });

@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Major, moll{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Hva er ett trinn til venstre for {n1} på sirkelen? (en fjerdedel høyere)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Hvilken tone høres i harmonisk ved fret {n1} på streng {n2}?",
-"Úsalo": "Bruk den"
+"Úsalo": "Bruk den",
+"Llévalo al resto del kit": "Ta det med til resten av kittet",
+"Armonía en Directo": "Harmoni i Directo",
+"Metrónomo a este tempo": "Metronom i dette tempoet",
+"Bordón en Afina": "Drone i Afina"
 });

@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "전공, 부전공{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "원에서 {n1} 왼쪽으로 한 단계는 무엇입니까? (네 번째 높은)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "현 {n2}의 프렛 {n1}에서 하모닉으로 들리는 음은 무엇입니까?",
-"Úsalo": "그것을 사용"
+"Úsalo": "그것을 사용",
+"Llévalo al resto del kit": "나머지 도구로 가져가기",
+"Armonía en Directo": "Directo의 화성",
+"Metrónomo a este tempo": "이 템포로 메트로놈",
+"Bordón en Afina": "Afina의 드론"
 });

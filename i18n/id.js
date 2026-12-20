@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "Mayor, minor{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "Berapakah satu langkah di sebelah kiri {n1} pada lingkaran? (seperempat lebih tinggi)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "Nada manakah yang terdengar harmonis pada fret {n1} pada senar {n2}?",
-"Úsalo": "Gunakan itu"
+"Úsalo": "Gunakan itu",
+"Llévalo al resto del kit": "Bawa ke bagian kit lainnya",
+"Armonía en Directo": "Harmoni di Directo",
+"Metrónomo a este tempo": "Metronom dengan tempo ini",
+"Bordón en Afina": "Drone di Afina"
 });

@@ -211,5 +211,9 @@ I18N.add({
 "¿Mayor, menor{n1}?": "ಮೇಜರ್, ಮೈನರ್{n1}?",
 "¿Qué hay un paso a la izquierda de {n1} en el círculo? (una cuarta más aguda)": "ವೃತ್ತದಲ್ಲಿ {n1} ನ ಎಡಕ್ಕೆ ಒಂದು ಹೆಜ್ಜೆ ಏನು? (ನಾಲ್ಕನೇ ಅಧಿಕ)",
 "¿Qué nota suena en el armónico del traste {n1} de la {n2}ª cuerda?": "ಸ್ಟ್ರಿಂಗ್ {n2} ನಲ್ಲಿ ಹಾರ್ಮೋನಿಕ್ ಅಟ್ ಫ್ರೆಟ್ {n1} ನಲ್ಲಿ ಯಾವ ಟಿಪ್ಪಣಿ ಧ್ವನಿಸುತ್ತದೆ?",
-"Úsalo": "ಅದನ್ನು ಬಳಸಿ"
+"Úsalo": "ಅದನ್ನು ಬಳಸಿ",
+"Llévalo al resto del kit": "ಉಳಿದ ಕಿಟ್‌ಗೆ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ",
+"Armonía en Directo": "Directo ನಲ್ಲಿ ಹಾರ್ಮನಿ",
+"Metrónomo a este tempo": "ಈ ಟೆಂಪೋದಲ್ಲಿ ಮೆಟ್ರೋನೋಮ್",
+"Bordón en Afina": "ಅಫಿನಾದಲ್ಲಿ ಡ್ರೋನ್"
 });
