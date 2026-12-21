@@ -20,13 +20,18 @@ Pocos dedos, mucho acorde (mano izquierda):
 11. **Dos notas que valen por un acorde**: décimas; mayor o menor según la distancia entre los dedos.
 12. **El esqueleto del acorde**: tercera y séptima; un blues moviendo dos dedos un traste.
 13. **Cambiar una sola nota**: los siete acordes de Do en tres cuerdas, enlazados.
+14. **Dos dedos que viajan**: la forma de Mi menor sube con las demás cuerdas al aire.
+15. **La forma de Mi sale de paseo**: el Fa flamenco, y por qué unas posturas rozan y otras brillan.
 
 Improvisación:
 
-14. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
-15. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
-16. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
-17. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+16. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
+17. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
+18. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
+19. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+20. **No hay nota mala, hay nota quieta**: la salida está a un traste.
+21. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
+22. **Tres notas, y que cambie el ritmo**.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos`.
 

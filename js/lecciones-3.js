@@ -189,6 +189,7 @@
     posiciones(tri.filter(pc => pentaDe(r).indexOf(pc) < 0), f, f + 3, { bemol: bm(r), clase: () => 'nueva' }).forEach(x => pts.push(x));
     return pts;
   };
+  A.conAcorde = conAcorde; A.TRIADA = TRIADA;
   A.leccion({
     id: 'apuntar', titulo: 'Las piedras del río',
     resumen: 'Apunta a las notas del acorde que suena: tus frases dejan de sonar a escala y empiezan a decir algo.',
