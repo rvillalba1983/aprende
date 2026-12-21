@@ -222,6 +222,19 @@ window.Guitarra = (function () {
         if (p.texto != null) { const tx = el('text', { y: 4.5 }, g); tx.textContent = p.texto; }
         puntos.set(p.c + ':' + p.t, g);
       });
+      if (lista.length) aLaVista(lista.map(p => p.t));
+    }
+    // en el móvil el mástil no cabe entero: se desliza hasta lo marcado, solo si no se ve
+    let cuadro = 0;
+    function aLaVista(ts) {
+      cancelAnimationFrame(cuadro);
+      cuadro = requestAnimationFrame(() => {
+        const vis = envol.clientWidth, real = svg.getBoundingClientRect().width;
+        if (!vis || real <= vis + 1) return;
+        const e = real / ancho, a = (x(Math.min(...ts)) - 20) * e, b = (x(Math.max(...ts)) + 20) * e;
+        if (a >= envol.scrollLeft && b <= envol.scrollLeft + vis) return;
+        envol.scrollLeft = b <= vis ? 0 : b - a > vis ? a : (a + b - vis) / 2;
+      });
     }
     function limpiar() { capa.innerHTML = ''; capaLineas.innerHTML = ''; puntos.clear(); }
     function linea(lista, clase) {

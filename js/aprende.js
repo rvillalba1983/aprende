@@ -3,7 +3,7 @@
  *
  * Aprende.t(plantilla, {n1: html, …})  traduce la plantilla (I18N) y pone dentro nombres de notas/acordes
  * Aprende.p(plantilla, vals, clase)     <p translate="no"> con eso (ya traducido: el traductor de la página no lo toca)
- * Aprende.leccion({id, num, titulo, resumen, para, pasos: [{titulo, crear(caja)}…]})
+ * Aprende.leccion({id, titulo, resumen, para, pasos: [{titulo, crear(caja)}…]})
  *     para = {escena, como, podras: […], oir: {texto, fn}, vals: () => {n1…}}: ficha «¿Para qué te sirve?»
  *     encima de los pasos (Lito, 20-dic: que se entienda la utilidad de cada tema).
  *     Cada lección se apunta en Musica.registrar y sale en la página con sus 4 pasos:
@@ -12,6 +12,12 @@
  *     Preguntas con respuesta tocando la guitarra (micrófono) o pulsando. Guarda la nota de la lección.
  * Aprende.ruedas(caja, {ruedas:[{nombre, acordes:[[pc, q]…], nota}], alAcorde(acorde, i, rueda), tempo})
  *     Botones de ruedas de acordes que suenan en bucle y avisan de cada acorde.
+ *     Un acorde puede llevar su postura y un bajo que pone la app: [pc, q, etiqueta, bemol, postura, midiBajo].
+ *     nombre puede ser una función (nombres de acorde); o.arpegio: nota a nota en vez de rasgueo.
+ * Aprende.viaje(caja, {paradas:[{p: postura, n(): nombre, texto(), clase(q), bajo}], trastes, paso, arp})
+ *     Mástil y una ficha por postura: se pulsa una o suenan todas seguidas.
+ * Aprende.P('x 0 2 2 1 0') -> postura; Aprende.posturas([postura…], {paso, arp, bajos}) las hace sonar.
+ * Aprende.fondo([[pc, q]…], {tempo, veces}) -> {parar}   una rueda de fondo, sin enseñar los acordes.
  * Aprende.progreso: get(id) -> {aciertos, de} | null
  */
 window.Aprende = (function () {
@@ -41,11 +47,13 @@ window.Aprende = (function () {
 
   // ---------- lección ----------
   const PASOS = ['Descubre', 'Mira y escucha', 'Reto', 'Úsalo'];
+  // el número sale del orden de config.js: al añadir lecciones a un grupo se renumeran solas
+  const numero = id => (M.APP.herramientas || []).indexOf(id) + 1;
   function leccion(L) {
     M.registrar({
       id: L.id,
       titulo: L.titulo,
-      icono: `<span class="num-l">${L.num}</span>`,
+      icono: `<span class="num-l">${numero(L.id)}</span>`,
       resumen: L.resumen,
       crear(caja) {
         caja.innerHTML = `<div class="para-caja"></div><div class="pasos" role="tablist"></div><div class="paneles"></div>`;
@@ -250,8 +258,10 @@ window.Aprende = (function () {
         <button type="button" class="boton kit-metro" aria-haspopup="menu" translate="no">${t('Metrónomo a este tempo')}</button></div>`;
       kit.querySelector('.kit-metro').addEventListener('click', e => E.menuMetronomos(e.currentTarget, tempo));
     }
+    const nombreR = r => typeof r.nombre === 'function' ? r.nombre() : r.nombre;
+    M.on('notacion', () => lista.querySelectorAll('.rueda-b b').forEach((b, i) => { b.textContent = nombreR(o.ruedas[i]); }));
     o.ruedas.forEach((r, k) => {
-      const b = M.el(`<button type="button" class="rueda-b"><b>${esc(r.nombre)}</b></button>`);
+      const b = M.el(`<button type="button" class="rueda-b"><b>${esc(nombreR(r))}</b></button>`);
       b.addEventListener('click', () => elegir(k));
       lista.appendChild(b);
     });
@@ -273,9 +283,11 @@ window.Aprende = (function () {
       const a = r.acordes[i];
       const ctx = M.ctx();
       const t0 = tt || ctx.currentTime + 0.03;
-      const pos = G.postura(a[0], a[1]);
+      const pos = a[4] || G.postura(a[0], a[1]);
       const negra = 60 / tempo;
-      if (tt) { G.rasguear(pos, { t: t0, vol: 0.3 }); G.rasguear(pos, { t: t0 + negra * 1.5, vol: 0.2, arriba: true }); G.rasguear(pos, { t: t0 + negra * 2, vol: 0.26 }); G.rasguear(pos, { t: t0 + negra * 3, vol: 0.2, arriba: true }); }
+      if (a[5] != null) G.pulsar(a[5], { t: t0, vol: 0.42, dur: tt ? negra * 3.6 : 2.4 });
+      if (o.arpegio) arpegio(pos, t0, tt ? negra / 2 : 0.16, tt ? 8 : 0);
+      else if (tt) { G.rasguear(pos, { t: t0, vol: 0.3 }); G.rasguear(pos, { t: t0 + negra * 1.5, vol: 0.2, arriba: true }); G.rasguear(pos, { t: t0 + negra * 2, vol: 0.26 }); G.rasguear(pos, { t: t0 + negra * 3, vol: 0.2, arriba: true }); }
       else G.rasguear(pos, { t: t0, vol: 0.3 });
       const retraso = Math.max(0, (t0 - ctx.currentTime) * 1000);
       setTimeout(() => {
@@ -320,6 +332,69 @@ window.Aprende = (function () {
     const t0 = M.ctx().currentTime + 0.05;
     lista.forEach((a, i) => window.Guitarra.rasguear(window.Guitarra.postura(a[0], a[1]), { t: t0 + i * (paso || 0.9), vol: 0.28 }));
   }
+  const P = s => s.split(' ').map(x => x === 'x' ? -1 : +x);
+  // una postura nota a nota: baja del bordón a la prima y vuelve; n = cuántas notas (0 = una pasada)
+  function arpegio(pos, t0, paso, n) {
+    const ns = G.puntosDe(pos).map(x => x.midi), vuelta = ns.concat(ns.slice(1, -1).reverse());
+    const total = n || ns.length;
+    for (let k = 0; k < total; k++) G.pulsar(vuelta[k % vuelta.length], { t: t0 + k * paso, vol: k % vuelta.length ? 0.34 : 0.44, dur: Math.max(1, paso * (total - k)) });
+  }
+  function postura1(pos, t0, o) {
+    if (o.bajo != null) G.pulsar(o.bajo, { t: t0, vol: 0.42 });
+    if (o.arp) arpegio(pos, t0, o.arp, 0); else G.rasguear(pos, { t: t0, vol: 0.3 });
+  }
+  function posturas(lista, o) {
+    o = o || {};
+    const t0 = M.ctx().currentTime + 0.05;
+    lista.forEach((x, i) => postura1(x, t0 + i * (o.paso || 1.2), { arp: o.arp, bajo: o.bajos && o.bajos[i] }));
+  }
+  function viaje(caja, V) {
+    const m = G.mastil(caja, { trastes: V.trastes || 12 });
+    const f = M.el('<div class="fila-botones viaje"></div>');
+    caja.appendChild(f);
+    const fichas = M.el('<div class="fichas" translate="no"></div>');
+    const texto = M.el('<div class="explica"></div>');
+    let ids = [], actual = 0;
+    function callar() { ids.forEach(clearTimeout); ids = []; }
+    function ver(i) {
+      actual = i;
+      const x = V.paradas[i];
+      m.postura(x.p, { clase: x.clase, bemol: x.bemol });
+      fichas.querySelectorAll('.ficha').forEach((b, k) => b.classList.toggle('ahora', k === i));
+      texto.innerHTML = x.texto ? x.texto() : '';
+    }
+    function sonar(i) { ver(i); postura1(V.paradas[i].p, M.ctx().currentTime + 0.03, { arp: V.arp, bajo: V.paradas[i].bajo }); }
+    function pintar() {
+      fichas.innerHTML = V.paradas.map(x => `<button type="button" class="ficha">${x.n()}</button>`).join('');
+      fichas.querySelectorAll('.ficha').forEach((b, i) => b.addEventListener('click', () => { callar(); sonar(i); }));
+      ver(actual);
+    }
+    f.appendChild(boton('▶ <span>Uno detrás de otro</span>', () => {
+      callar();
+      V.paradas.forEach((x, i) => ids.push(setTimeout(() => sonar(i), i * (V.paso || 1.4) * 1000)));
+    }));
+    f.appendChild(fichas); caja.appendChild(texto);
+    pintar();
+    M.on('notacion', pintar);
+    M.on('oculta', callar);
+    return { mastil: m, ver, sonar };
+  }
+  function fondo(lista, o) {
+    o = o || {};
+    const paso = 60 / (o.tempo || 84) * 2, total = (o.veces || 0) * lista.length;
+    let sig = M.ctx().currentTime + 0.08, i = 0, id = 0;
+    (function programar() {
+      while (sig < M.ctx().currentTime + 0.3) {
+        if (total && i >= total) return;
+        const a = lista[i % lista.length], pos = a[4] || G.postura(a[0], a[1]);
+        G.rasguear(pos, { t: sig, vol: o.vol || 0.22, dur: paso + 0.2 });
+        G.rasguear(pos, { t: sig + paso * 0.75, vol: (o.vol || 0.22) * 0.6, arriba: true, dur: paso * 0.3 });
+        sig += paso; i++;
+      }
+      id = setTimeout(programar, 90);
+    })();
+    return { parar() { clearTimeout(id); } };
+  }
   // notas una tras otra: [[midi, segundos]…]
   function frase(lista, o) {
     o = o || {};
@@ -334,5 +409,5 @@ window.Aprende = (function () {
   // ?tono=0…11 (desde Directo, «¿Por qué suena así?»): la lección de la figura se abre en ese tono
   const tonoPedido = (() => { const v = window.Enlaces && Enlaces.recibir ? Enlaces.recibir('tono') : null; const n = parseInt(v, 10); return n >= 0 && n < 12 ? n : null; })();
 
-  return { acordes, frase, tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
+  return { P, posturas, viaje, fondo, acordes, frase, tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
 })();

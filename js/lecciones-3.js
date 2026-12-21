@@ -53,11 +53,13 @@
     return fin;
   }
 
+  A.caja = caja; A.trasteCaja = trasteCaja; A.tocarFrase = tocarFrase;
+
   // =====================================================================
   // 9. La pentatónica: cinco notas que no chirrían
   // =====================================================================
   A.leccion({
-    id: 'pentatonica', num: 9, titulo: 'Cinco notas que no chirrían',
+    id: 'pentatonica', titulo: 'Cinco notas que no chirrían',
     resumen: 'La pentatónica: quitas dos notas de la escala y te queda una caja para improvisar sin miedo, que se mueve entera por el mástil.',
     para: {
       escena: 'Suena una base, te apetece hacer un solo y no te atreves porque temes meter una nota que chirríe.',
@@ -188,7 +190,7 @@
     return pts;
   };
   A.leccion({
-    id: 'apuntar', num: 10, titulo: 'Las piedras del río',
+    id: 'apuntar', titulo: 'Las piedras del río',
     resumen: 'Apunta a las notas del acorde que suena: tus frases dejan de sonar a escala y empiezan a decir algo.',
     para: {
       escena: 'Tu solo usa las notas buenas, pero suena a escala subiendo y bajando, sin decir nada.',
@@ -280,7 +282,7 @@
   // 11. Pregunta y respuesta
   // =====================================================================
   A.leccion({
-    id: 'pregunta', num: 11, titulo: 'Improvisar es conversar',
+    id: 'pregunta', titulo: 'Improvisar es conversar',
     resumen: 'Pregunta y respuesta: frases cortas, silencios, y un final que deja la puerta abierta o la cierra.',
     para: {
       escena: 'Te pones a improvisar, te salen notas sin parar, sin respirar, y a los diez segundos ya no sabes qué tocar.',

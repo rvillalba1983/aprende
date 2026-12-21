@@ -8,7 +8,11 @@ window.MusicaApp = {
   instalarTitulo: 'Instala Aprende en tu ordenador o móvil; funciona sin conexión',
 
   // Lecciones que salen, en este orden (ids de Musica.registrar)
-  herramientas: ['quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi', 'pentatonica', 'apuntar', 'pregunta'],
+  herramientas: [
+    'quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi',
+    'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota',
+    'pentatonica', 'apuntar', 'pregunta', 'la-casa'],
+  grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Improvisar', desde: 'pentatonica' }],
 
   notacion: null                    // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma
 };
