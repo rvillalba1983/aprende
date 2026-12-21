@@ -255,3 +255,9 @@ b { font-weight: 700; }
 .para-oir { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 14px 12px; border-top: 1px dashed var(--borde); }
 .para-oir p { margin: 0; color: var(--suave); flex: 1; min-width: 14em; }
 @media (max-width: 760px) { .para-cuerpo { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Grupos de lecciones (21-dic) */
+.grupo { margin: 44px 0 14px; font-size: clamp(1.7rem, 5vw, 2.3rem); font-style: italic; color: var(--amarilla); }
+.ind-grupo { flex: none; align-self: center; margin: 0 2px 0 8px; color: var(--amarilla); font: italic 600 1rem 'Fraunces', Georgia, serif; }
+@media (min-width: 641px) { .ind-grupo { flex-basis: 100%; margin: 8px 0 -2px; } }
+.viaje .fichas { flex: 1 1 auto; }

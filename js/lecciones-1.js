@@ -29,7 +29,7 @@
   // 1. El círculo de quintas
   // =====================================================================
   A.leccion({
-    id: 'quintas', num: 1, titulo: 'El círculo de quintas',
+    id: 'quintas', titulo: 'El círculo de quintas',
     resumen: 'No es un dibujo para memorizar: ya lo tienes en las cuerdas y en una postura de dos dedos.',
     para: {
       escena: 'Estás acompañando y alguien dice que la canción va en {n1}. Sin el círculo pruebas acordes a ciegas; con él sabes al momento los seis acordes que casi seguro van a sonar.',
@@ -160,7 +160,7 @@
   A.triada = triada; A.calidad = calidad; A.ROM = ROM;
 
   A.leccion({
-    id: 'acorde', num: 2, titulo: 'Cómo se forma un acorde',
+    id: 'acorde', titulo: 'Cómo se forma un acorde',
     resumen: 'Un acorde es una escala tocada saltando una nota. Con eso salen los siete acordes de cualquier tono.',
     para: {
       escena: 'Te sabes la postura de {n1} de memoria, pero te piden un acorde que no conoces, o se te olvida una postura, y te quedas en blanco.',
@@ -276,7 +276,7 @@
   // 3. El relativo menor
   // =====================================================================
   A.leccion({
-    id: 'relativo', num: 3, titulo: 'El relativo menor',
+    id: 'relativo', titulo: 'El relativo menor',
     resumen: 'Las mismas siete notas con otra casa. Y en el mástil está a tres trastes.',
     para: {
       escena: 'Dos canciones usan los mismos acordes y una suena alegre y la otra triste. O te piden tocar algo en menor y no sabes por dónde empezar.',
@@ -385,7 +385,7 @@
   const ARM = [[12, 2, 'la octava'], [7, 3, 'octava y quinta'], [5, 4, 'dos octavas'], [4, 5, 'dos octavas y una tercera mayor']];
   const SALTO = { 2: 12, 3: 19, 4: 24, 5: 28, 6: 31 };
   A.leccion({
-    id: 'armonicos', num: 4, titulo: 'Los armónicos construyen el acorde',
+    id: 'armonicos', titulo: 'Los armónicos construyen el acorde',
     resumen: 'Dentro de cada cuerda que tocas ya suena un acorde mayor. La guitarra lo enseña sola.',
     para: {
       escena: 'Afinas tocando armónicos sin saber por qué funciona, o te preguntas por qué un acorde mayor suena tan natural.',

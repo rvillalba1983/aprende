@@ -13,7 +13,7 @@
   // 5. La tercera es el interruptor del ánimo
   // =====================================================================
   A.leccion({
-    id: 'tercera', num: 5, titulo: 'La tercera, interruptor del ánimo',
+    id: 'tercera', titulo: 'La tercera, interruptor del ánimo',
     resumen: 'Una sola nota, un traste, cambia el acorde de alegre a triste. Y en las ruedas se usa para dar color.',
     para: {
       escena: 'Quieres que un trozo suene más triste o más luminoso y no sabes qué tocar. O ves {n1} y {n2} en la misma canción y no entiendes qué cambia.',
@@ -121,7 +121,7 @@
     return { tension: [{ c: 2, t: fs }, { c: 1, t: f7 }], reposo: [{ c: 2, t: fs + 1 }, { c: 1, t: f7 - baja }] };
   }
   A.leccion({
-    id: 'dominante', num: 6, titulo: 'El muelle de la dominante',
+    id: 'dominante', titulo: 'El muelle de la dominante',
     resumen: 'Dos notas apretadas que se sueltan moviéndose un traste. Eso es la tensión y el reposo.',
     para: {
       escena: 'Notas que hay acordes que piden volver a casa y otros que descansan. O quieres terminar una canción y tu final no suena a final.',
@@ -240,7 +240,7 @@
     return out;
   }
   A.leccion({
-    id: 'figura', num: 7, titulo: 'Una canción es una figura',
+    id: 'figura', titulo: 'Una canción es una figura',
     resumen: 'Los acordes de una canción son números, y en el mástil forman un dibujo. Mueve el dibujo y cambias de tono.',
     para: {
       escena: 'La persona que canta te pide subir o bajar el tono y tienes que reescribir todos los acordes. O pones la cejilla sin saber en qué tono acabas.',
@@ -364,7 +364,7 @@
   const TOQUES = [['Por arriba', 4], ['Por medio', 9], ['Granaína', 11], ['Taranta', 6]];
   const andaluza = casa => [[casa + 5, 'm'], [casa + 3, ''], [casa + 1, ''], [casa, '']].map(([pc, q]) => [mod(pc), q]);
   A.leccion({
-    id: 'modo-mi', num: 8, titulo: 'La casa con la puerta a un traste',
+    id: 'modo-mi', titulo: 'La casa con la puerta a un traste',
     resumen: 'El modo de Mi flamenco: la casa es Mi y la puerta está un solo traste por encima.',
     para: {
       escena: 'Tocas la cadencia andaluza o un compás por arriba y suena a flamenco, pero no sabes qué notas usar para inventarte una falseta.',
