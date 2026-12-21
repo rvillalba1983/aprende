@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Diecisiete lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Veintisiete lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -33,6 +33,14 @@ Improvisación:
 21. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
 22. **Tres notas, y que cambie el ritmo**.
 
+Por estilos:
+
+23. **Flamenco**: la tercera de ida y la de vuelta.
+24. **Blues**: la tercera que se empuja.
+25. **Son**: tocar entre los pulsos y adelantar el acorde.
+26. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+27. **Canción de autor**: la melodía acompañada en sextas.
+
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos`.
 
 Sonido: guitarra española con muestras de cuerdas de nailon (`sonidos/nylon/`, FluidR3_GM de Frank Wen vía
@@ -48,7 +56,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`, incluido `acordes.js`). Lo propio de Aprende:
 `js/config.js` (window.MusicaApp), `js/guitarra.js` (mástil, círculo, posturas y sonido), `js/oido.js`
 (nota por el micrófono), `js/aprende.js` (lección, reto, ruedas, progreso), `js/lecciones-1.js`
-a `js/lecciones-5.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
+a `js/lecciones-6.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
 clave = texto en español; inglés a mano, el resto traducción automática desde el inglés).
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)

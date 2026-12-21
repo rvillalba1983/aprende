@@ -265,3 +265,11 @@ b { font-weight: 700; }
 /* Duración de cada nota en barras (tres notas) */
 .duraciones { display: flex; gap: 4px; margin: 10px 0; max-width: 560px; direction: ltr; }
 .duraciones i { flex: 1 1 0; min-width: 0; padding: 8px 0; border-radius: 8px; background: var(--amarilla); color: var(--pizarra); font-style: normal; font-weight: 700; text-align: center; }
+
+/* Casillas de tiempo (son): la raya de arriba es el pulso */
+.casillas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 4px; margin: 12px 0; max-width: 560px; direction: ltr; }
+.casillas i { min-height: 40px; display: grid; place-items: center; border-radius: 8px; border-top: 4px solid transparent; background: var(--panel2); font: 700 .9rem 'DM Sans', sans-serif; }
+.casillas .pulso { border-top-color: var(--tiza); }
+.casillas .nota { background: var(--amarilla); color: var(--pizarra); }
+.casillas .antes { background: var(--rosa); color: var(--pizarra); }
+.casillas .ahora { outline: 3px solid var(--azul); outline-offset: 1px; }
