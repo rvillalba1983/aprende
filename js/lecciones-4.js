@@ -366,4 +366,135 @@
       } }
     ]
   });
+
+  // =====================================================================
+  // Dos dedos que viajan, cuerdas que se quedan
+  // =====================================================================
+  const viajera = f => P(`0 ${f} ${f} 0 0 0`);
+  const PARADAS = [[2, 4, 'm'], [5, 4, 'm7'], [7, 4, 'm(add11)'], [9, 4, 'm(add9)'], [10, 0, 'maj7']];
+  const parada = f => { const x = PARADAS.find(y => y[0] === f); return [x[1], x[2], null, null, viajera(f)]; };
+  const dedos = x => x.t > 0 ? 'nueva' : '';
+  A.leccion({
+    id: 'dos-dedos', titulo: 'Dos dedos que viajan',
+    resumen: 'La forma de Mi menor sube por el mástil y las otras cuatro cuerdas siguen al aire.',
+    para: {
+      escena: 'Oyes introducciones que suenan enormes y piensas que esa mano hace cosas imposibles.',
+      como: 'Es un ascensor con las puertas abiertas: tú subes y el paisaje, que son las cuerdas al aire, no se mueve.',
+      podras: ['Hacer una introducción con dos dedos.', 'Sacar acordes de nombre largo sin estudiarlos uno a uno.'],
+      oir: { texto: 'Cinco paradas y vuelta a {n1}. Los dos dedos nunca cambian de forma.', fn: () => A.posturas([2, 5, 7, 9, 10, 2].map(viajera), { arp: 0.11, paso: 1.7 }) },
+      vals: () => ({ n1: AC(4, 'm') })
+    },
+    pasos: [
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('Pon {n1} con dos dedos y súbelos juntos, sin levantar la forma. Para en estos trastes.', { n1: AC(4, 'm') }));
+        A.viaje(cj, { arp: 0.11, paso: 1.8, paradas: PARADAS.map(([f, pc, q]) => ({
+          p: viajera(f), bemol: false, n: () => nombre(pc, q), clase: dedos,
+          texto: () => p('Traste {n1}: los dedos ponen {n2} y {n3}. El resto suena al aire.', { n1: f, n2: N(9 + f, false), n3: N(2 + f, false) })
+        })) });
+      } },
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('Muda los dedos a las cuerdas 4ª y 3ª y deja la 5ª al aire de bajo. El truco es el mismo y el paisaje es otro.'));
+        A.viaje(cj, { arp: 0.12, paso: 1.7, paradas: [[2, 'sus2'], [5, 'm9'], [9, 'sus2']].map(([f, q]) => ({
+          p: P(`x 0 ${f} ${f} 0 0`), bemol: false, n: () => nombre(9, q), clase: dedos,
+          texto: () => p('Traste {n1}: los dedos ponen {n2} y {n3}. El resto suena al aire.', { n1: f, n2: N(2 + f, false), n3: N(7 + f, false) })
+        })) });
+      } },
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('De oído: suena {n1} abajo y luego una parada. ¿Hasta dónde han subido los dedos?', { n1: AC(4, 'm') }));
+        let antes = 0;
+        A.reto(cj, {
+          id: 'dos-dedos', rondas: 5,
+          pregunta() {
+            let f; do { f = [5, 7, 10][A.azar(3)]; } while (f === antes); antes = f;
+            return {
+              tipo: 'opcion', respuesta: f, opciones: [5, 7, 10].map(v => ({ v, html: t('Traste {n1}', { n1: v }) })),
+              texto: p('¿En qué traste están los dedos?'), respuestaHtml: t('Traste {n1}', { n1: f }),
+              sonar: () => A.posturas([viajera(2), viajera(f)], { arp: 0.13, paso: 1.3 })
+            };
+          }
+        });
+      } },
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('Monta tu rueda: pulsa las paradas en el orden que quieras y la app la repite para que toques encima.'));
+        const f = fila(cj), m = G.mastil(cj, { trastes: 12 }), zona = div(cj);
+        let mia = [2, 10, 7, 5], limpia = false, rd = null;
+        const poner = () => {
+          if (rd) rd.parar();
+          zona.innerHTML = '';
+          const ac = mia.map(parada);
+          rd = A.ruedas(zona, { tempo: 84, arpegio: true, ruedas: [{ nombre: () => nombres(ac), acordes: ac }], alElegir: r => mira(m)(r.acordes[0]), alAcorde: mira(m) });
+        };
+        PARADAS.forEach(([tr]) => f.appendChild(boton(`<span translate="no">${t('Traste {n1}', { n1: tr })}</span>`, () => {
+          mia = limpia && mia.length < 8 ? mia.concat(tr) : [tr]; limpia = true; poner();
+        })));
+        f.appendChild(boton('↺ <span>Empezar de cero</span>', () => { mia = [2]; limpia = true; poner(); }));
+        poner();
+      } }
+    ]
+  });
+
+  // =====================================================================
+  // La forma de Mi sale de paseo
+  // =====================================================================
+  const formaMi = f => P(`0 ${f} ${f} ${f - 1} 0 0`);
+  const MI = { 2: [4, ''], 3: [5, ''], 5: [7, '6'], 7: [9, '(add9)'] };
+  // roza: un dedo queda a un traste de una nota que suena al aire (Mi o Si)
+  const choque = f => { for (const x of [9 + f, 2 + f, 7 + f - 1].map(mod)) for (const a of [4, 11]) if (mod(x - a) === 1 || mod(a - x) === 1) return [x, a]; return null; };
+  const rueMi = l => l.map(f => MI[f].concat([null, null, formaMi(f)]));
+  A.leccion({
+    id: 'forma-mi', titulo: 'La forma de Mi sale de paseo',
+    resumen: 'Tres dedos que suben sin cejilla. Un traste arriba está el sonido flamenco.',
+    para: {
+      escena: 'Tu {n2} con cejilla está bien puesto, pero no suena como el de los guitarristas flamencos.',
+      como: 'Es una vela al lado de una ventana: las cuerdas al aire son la corriente. A veces la llama brilla y a veces tiembla.',
+      podras: ['Tocar el {n2} flamenco sin cejilla.', 'Saber por qué unas posturas brillan y otras rozan, y usar las dos.'],
+      oir: { texto: 'La bajada flamenca hasta {n1} con una sola forma de la mano.', fn: () => A.posturas([7, 5, 3, 2].map(formaMi), { paso: 1.4 }) },
+      vals: () => ({ n1: AC(4, ''), n2: AC(5, '') })
+    },
+    pasos: [
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('Pon {n1} y sube los tres dedos juntos, sin cejilla. Las cuerdas 6ª, 2ª y 1ª siguen al aire.', { n1: AC(4, '') }));
+        A.viaje(cj, { trastes: 8, paso: 1.5, paradas: [2, 3, 5, 7].map(f => ({
+          p: formaMi(f), bemol: false, n: () => nombre(MI[f][0], MI[f][1]), clase: dedos,
+          texto: () => f === 3 ? p('Este es el {n1} flamenco: con {n2} y {n3} al aire. Es la puerta de la lección 8.', { n1: AC(5, ''), n2: N(11), n3: N(4) }) : p('Traste {n1}: {n2}.', { n1: f, n2: AC(MI[f][0], MI[f][1]) })
+        })) });
+      } },
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('¿Por qué unas rozan? Porque un dedo cae a un traste de una nota que ya suena al aire. Pasea y compruébalo.'));
+        const m = G.mastil(cj, { trastes: 12 }), f = fila(cj), texto = div(cj, 'explica');
+        let fr = 3;
+        function pintar(sonar) {
+          const c = choque(fr);
+          m.postura(formaMi(fr), { bemol: false, clase: x => c && mod(x.midi) === c[0] ? 'nueva' : c && mod(x.midi) === c[1] && x.t === 0 ? 'casa' : '' });
+          texto.innerHTML = c ? p('Traste {n1}: {n2} está pegado a {n3}, que suena al aire. Roza.', { n1: fr, n2: N(c[0], false), n3: N(c[1], false) }) : p('Traste {n1}: ningún dedo choca con las cuerdas al aire. Brilla.', { n1: fr });
+          if (sonar) A.posturas([formaMi(fr)], { arp: 0.1 });
+        }
+        f.appendChild(boton('<span>Bajar un traste</span>', () => { fr = Math.max(2, fr - 1); pintar(true); }));
+        f.appendChild(boton('<span>Subir un traste</span>', () => { fr = Math.min(12, fr + 1); pintar(true); }));
+        pintar();
+        A.alCambiarNotacion(() => pintar());
+      } },
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('De oído: suena una parada. ¿Roza o brilla? Rozar no es malo: es tensión.'));
+        A.reto(cj, {
+          id: 'forma-mi', rondas: 6,
+          pregunta() {
+            const roza = A.azar(2) === 1, f = roza ? [3, 4, 6, 8][A.azar(4)] : [2, 5, 7, 12][A.azar(4)];
+            return {
+              tipo: 'opcion', respuesta: roza, opciones: [{ v: true, texto: 'Roza' }, { v: false, texto: 'Brilla' }],
+              texto: p('¿Roza o brilla?'), respuestaHtml: t(roza ? 'Roza' : 'Brilla'), explicar: t('Traste {n1}', { n1: f }) + '.',
+              sonar: () => A.posturas([formaMi(f)], { arp: 0.12 })
+            };
+          }
+        });
+      } },
+      { crear(cj) {
+        cj.insertAdjacentHTML('beforeend', p('La primera rueda es la cadencia andaluza con una sola forma. La segunda va y viene entre la casa y la puerta.'));
+        const m = G.mastil(cj, { trastes: 8 });
+        const r2 = rueMi([2, 3, 5, 3]);
+        A.ruedas(cj, { tempo: 88, ruedas: [{ nombre: t('Cadencia andaluza'), acordes: rueMi([7, 5, 3, 2]) }, { nombre: () => nombres(r2), acordes: r2 }],
+          alElegir: r => mira(m)(r.acordes[0]), alAcorde: mira(m) });
+      } }
+    ]
+  });
 })();

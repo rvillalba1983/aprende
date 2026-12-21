@@ -10,8 +10,8 @@ window.MusicaApp = {
   // Lecciones que salen, en este orden (ids de Musica.registrar)
   herramientas: [
     'quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi',
-    'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota',
-    'pentatonica', 'apuntar', 'pregunta', 'la-casa'],
+    'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota', 'dos-dedos', 'forma-mi',
+    'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas'],
   grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Improvisar', desde: 'pentatonica' }],
 
   notacion: null                    // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma
