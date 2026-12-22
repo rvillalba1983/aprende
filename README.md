@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Treinta y cuatro lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Cuarenta y dos lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -33,23 +33,37 @@ Ritmos que parecen raros (mano derecha, con la tira de ritmo común):
 21. **Cinco golpes donde caben tres**: rasgueo de tres y de cinco.
 22. **El pulgar es otro músico**: la bossa y el acorde adelantado.
 
+Trucos de guitarrista:
+
+23. **Cambia el bajo, cambia el acorde**: tres cuerdas quietas y cinco acordes.
+24. **La línea que baja por dentro**: una voz que baja traste a traste, en menor, en mayor y en el bajo.
+25. **El muelle tiene dos salidas**: la sustitución de tritono, con el esqueleto del acorde.
+26. **El arpa de armónicos**: armónicos y notas normales alternados con las cuerdas al aire.
+
 Improvisación:
 
-23. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
-24. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
-25. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
-26. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
-27. **No hay nota mala, hay nota quieta**: la salida está a un traste.
-28. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
-29. **Tres notas, y que cambie el ritmo**.
+27. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
+28. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
+29. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
+30. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+31. **No hay nota mala, hay nota quieta**: la salida está a un traste.
+32. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
+33. **Tres notas, y que cambie el ritmo**.
+34. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
+35. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
+
+Crear canciones:
+
+36. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
+37. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
 
 Por estilos:
 
-30. **Flamenco**: la tercera de ida y la de vuelta.
-31. **Blues**: la tercera que se empuja.
-32. **Son**: tocar entre los pulsos y adelantar el acorde.
-33. **Jazz y bossa**: seguir el hilo de tercera a séptima.
-34. **Canción de autor**: la melodía acompañada en sextas.
+38. **Flamenco**: la tercera de ida y la de vuelta.
+39. **Blues**: la tercera que se empuja.
+40. **Son**: tocar entre los pulsos y adelantar el acorde.
+41. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+42. **Canción de autor**: la melodía acompañada en sextas.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos`.
 
@@ -67,7 +81,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`, incluido `acordes.js`). Lo propio de Aprende:
 `js/config.js` (window.MusicaApp), `js/guitarra.js` (mástil, círculo, posturas y sonido), `js/oido.js`
 (nota por el micrófono), `js/aprende.js` (lección, reto, ruedas, progreso), `js/lecciones-1.js`
-a `js/lecciones-7.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
+a `js/lecciones-9.js` (las lecciones), `js/piezas.js` (escena, dibujo de la melodía y «tu rueda»), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
 clave = texto en español; inglés a mano, el resto traducción automática desde el inglés).
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)

@@ -14,7 +14,7 @@
  *     Botones de ruedas de acordes que suenan en bucle y avisan de cada acorde.
  *     Un acorde puede llevar su postura y un bajo que pone la app: [pc, q, etiqueta, bemol, postura, midiBajo].
  *     nombre puede ser una función (nombres de acorde); o.arpegio: nota a nota en vez de rasgueo.
- * Aprende.viaje(caja, {paradas:[{p: postura, n(): nombre, texto(), clase(q), bajo}], trastes, paso, arp})
+ * Aprende.viaje(caja, {paradas:[{p: postura, n(): nombre, texto(), clase(q), bajo, nota(q): lo que se escribe en el punto}], trastes, paso, arp})
  *     Mástil y una ficha por postura: se pulsa una o suenan todas seguidas.
  *     o.ritmo = {n, paso, cada, filas(), linea, golpe(i, t, acorde, siguiente, primera, paso)}: ritmo propio con su tira
  *     (tira-ritmo.js común). n casillas por vuelta, paso en negras por casilla, un acorde cada `cada` casillas (si no, n);
@@ -190,7 +190,7 @@ window.Aprende = (function () {
     function responder(v, boton) {
       if (!esperando) return;
       esperando = false;
-      TiraRitmo.parar();
+      TiraRitmo.parar(); window.Aprende.callar();
       const bien = actual.comprobar ? actual.comprobar(v) : v === actual.respuesta;
       if (bien) aciertos++;
       rondas[i].className = bien ? 'bien' : 'mal';
@@ -412,7 +412,7 @@ window.Aprende = (function () {
     function ver(i) {
       actual = i;
       const x = V.paradas[i];
-      m.postura(x.p, { clase: x.clase, bemol: x.bemol });
+      m.postura(x.p, { clase: x.clase, bemol: x.bemol, texto: x.nota });
       fichas.querySelectorAll('.ficha').forEach((b, k) => b.classList.toggle('ahora', k === i));
       texto.innerHTML = x.texto ? x.texto() : '';
     }
