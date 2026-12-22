@@ -14,6 +14,7 @@ window.MusicaApp = {
     'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota', 'dos-dedos', 'forma-mi',
     'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
     'cambia-bajo', 'linea-baja', 'dos-salidas', 'abrir-acorde', 'ganzua', 'cuartas', 'casas-libres', 'arpa',
+    'campanelas', 'voz-canta', 'bajo-anda', 'dos-guitarras', 'medio-acorde',
     'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas', 'disfraces', 'mapa-solo',
     'rodear', 'caja-vecina', 'tres-pisos', 'cuerda-aire', 'tarde-pronto',
     'misma-melodia', 'esconder-casa',
@@ -45,6 +46,7 @@ window.MusicaApp = {
       'cambia-bajo': ['acorde'], 'linea-baja': ['tercera'], 'dos-salidas': ['esqueleto'], arpa: ['armonicos'],
       'abrir-acorde': ['acorde'], ganzua: ['dominante'], cuartas: ['tercera'], 'casas-libres': ['modo-mi'],
       rodear: ['apuntar'], 'caja-vecina': ['pentatonica'], 'tres-pisos': ['pentatonica'], 'tarde-pronto': ['pregunta'],
+      campanelas: ['una-cuerda'], 'voz-canta': ['acorde'], 'bajo-anda': ['esqueleto'], 'dos-guitarras': ['figura'], 'medio-acorde': ['tres-tres-dos'],
       disfraces: ['tres-notas'], 'mapa-solo': ['disfraces'], 'misma-melodia': ['acorde'], 'esconder-casa': ['figura']
     }
   },
