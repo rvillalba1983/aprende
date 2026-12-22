@@ -8,14 +8,19 @@
  *     encima de los pasos (Lito, 20-dic: que se entienda la utilidad de cada tema).
  *     Cada lección se apunta en Musica.registrar y sale en la página con sus 4 pasos:
  *     Descubre · Mira y escucha · Reto · Úsalo. El paso se crea la primera vez que se abre.
- * Aprende.reto(caja, {id, rondas, pregunta(i) -> {texto, tipo:'nota'|'opcion', respuesta, opciones, sonar}})
- *     Preguntas con respuesta tocando la guitarra (micrófono) o pulsando. Guarda la nota de la lección.
+ * Aprende.reto(caja, {id, rondas, sinMicro, pregunta(i) -> {texto, tipo:'nota'|'opcion', respuesta, opciones, sonar}})
+ *     sinMicro: ninguna pregunta se responde con una nota. Preguntas con respuesta tocando la guitarra (micrófono) o pulsando. Guarda la nota de la lección.
  * Aprende.ruedas(caja, {ruedas:[{nombre, acordes:[[pc, q]…], nota}], alAcorde(acorde, i, rueda), tempo})
  *     Botones de ruedas de acordes que suenan en bucle y avisan de cada acorde.
  *     Un acorde puede llevar su postura y un bajo que pone la app: [pc, q, etiqueta, bemol, postura, midiBajo].
  *     nombre puede ser una función (nombres de acorde); o.arpegio: nota a nota en vez de rasgueo.
  * Aprende.viaje(caja, {paradas:[{p: postura, n(): nombre, texto(), clase(q), bajo}], trastes, paso, arp})
  *     Mástil y una ficha por postura: se pulsa una o suenan todas seguidas.
+ *     o.ritmo = {n, paso, cada, filas(), linea, golpe(i, t, acorde, siguiente, primera, paso)}: ritmo propio con su tira
+ *     (tira-ritmo.js común). n casillas por vuelta, paso en negras por casilla, un acorde cada `cada` casillas (si no, n);
+ *     siguiente = el acorde que viene; primera = la primera vuelta desde que se pulsó Tocar.
+ * Aprende.ritmo(caja, {patrones:[{nombre, filas, n, linea, golpe(i, t, vuelta, paso), texto()}], paso, vueltas}) -> {tira}
+ *     Tira de ritmo con un botón por patrón (suena en bucle; otra pulsación lo para) y «Despacio».
  * Aprende.P('x 0 2 2 1 0') -> postura; Aprende.posturas([postura…], {paso, arp, bajos}) las hace sonar.
  * Aprende.fondo([[pc, q]…], {tempo, veces}) -> {parar}   una rueda de fondo, sin enseñar los acordes.
  * Aprende.progreso: get(id) -> {aciertos, de} | null
@@ -145,6 +150,7 @@ window.Aprende = (function () {
     const rondas = caj.querySelectorAll('.rondas li');
     let i = 0, aciertos = 0, actual = null, esperando = false;
     q('.reto-cuerpo').hidden = true;
+    q('.micro').hidden = !!R.sinMicro;
 
     function empezar() {
       i = 0; aciertos = 0;
@@ -184,6 +190,7 @@ window.Aprende = (function () {
     function responder(v, boton) {
       if (!esperando) return;
       esperando = false;
+      TiraRitmo.parar();
       const bien = actual.comprobar ? actual.comprobar(v) : v === actual.respuesta;
       if (bien) aciertos++;
       rondas[i].className = bien ? 'bien' : 'mal';
@@ -246,7 +253,10 @@ window.Aprende = (function () {
     caja.appendChild(cont);
     const lista = cont.querySelector('.ruedas-lista'), fichas = cont.querySelector('.fichas'), btn = cont.querySelector('.tocar'), notaR = cont.querySelector('.ruedas-nota');
     const kit = cont.querySelector('.ruedas-kit');
-    let sel = null, sonando = false, idT = 0, paso = 0, proximo = 0;
+    let sel = null, sonando = false, idT = 0, paso = 0, proximo = 0, enTira = null;
+    const R = o.ritmo, cada = R && (R.cada || R.n);
+    const tira = R && TiraRitmo.crear(cont, { filas: R.filas(), linea: R.linea });
+    if (R) cont.insertBefore(tira.el, notaR);
     // Llevar la rueda elegida al resto del kit (Lito, 20-dic): Armonía de Directo, bordón de Afina y metrónomo
     function pintarKit(r) {
       const E = window.Enlaces;
@@ -281,6 +291,10 @@ window.Aprende = (function () {
       btn.disabled = false;
       if (o.alElegir) o.alElegir(sel);
     }
+    function luz(r, i) {
+      fichas.querySelectorAll('.ficha').forEach((f, k) => f.classList.toggle('ahora', k === i));
+      if (o.alAcorde) o.alAcorde(r.acordes[i], i, r);
+    }
     function sonar(r, i, tt) {
       const a = r.acordes[i];
       const ctx = M.ctx();
@@ -292,10 +306,7 @@ window.Aprende = (function () {
       else if (tt) { G.rasguear(pos, { t: t0, vol: 0.3 }); G.rasguear(pos, { t: t0 + negra * 1.5, vol: 0.2, arriba: true }); G.rasguear(pos, { t: t0 + negra * 2, vol: 0.26 }); G.rasguear(pos, { t: t0 + negra * 3, vol: 0.2, arriba: true }); }
       else G.rasguear(pos, { t: t0, vol: 0.3 });
       const retraso = Math.max(0, (t0 - ctx.currentTime) * 1000);
-      setTimeout(() => {
-        fichas.querySelectorAll('.ficha').forEach((f, k) => f.classList.toggle('ahora', k === i));
-        if (o.alAcorde) o.alAcorde(a, i, r);
-      }, retraso);
+      setTimeout(() => luz(r, i), retraso);
     }
     function bucle() {
       const ctx = M.ctx();
@@ -309,13 +320,26 @@ window.Aprende = (function () {
     function tocar() {
       if (sonando) { parar(); return; }
       if (!sel) return;
-      sonando = true; paso = 0; proximo = M.ctx().currentTime + 0.08;
+      sonando = true;
       btn.innerHTML = '■ <span>Parar</span>';
+      if (R) { conRitmo(sel); return; }
+      paso = 0; proximo = M.ctx().currentTime + 0.08;
       M.despierto(true);
       bucle();
     }
+    // con ritmo propio manda el reloj de la tira: una vuelta suya es la rueda entera
+    function conRitmo(r) {
+      const L = r.acordes.length;
+      enTira = TiraRitmo.tocar({
+        n: L * cada, paso: R.paso * 60 / tempo,
+        golpe: (i, t, vuelta, d) => { const k = Math.floor(i / cada); R.golpe(i % R.n, t, r.acordes[k], r.acordes[(k + 1) % L], !vuelta && i < R.n, d); },
+        casilla: i => { tira.ahora(i < 0 ? -1 : i % R.n); if (i >= 0 && i % cada === 0) luz(r, i / cada); },
+        fin: () => { enTira = null; sonando = false; btn.innerHTML = '▶ <span>Tocar</span>'; }
+      });
+    }
     function parar() {
       if (!sonando) return;
+      if (enTira) { enTira.parar(); return; }
       sonando = false; clearTimeout(idT);
       btn.innerHTML = '▶ <span>Tocar</span>';
       M.despierto(false);
@@ -324,6 +348,33 @@ window.Aprende = (function () {
     M.on('oculta', parar);
     if (o.ruedas.length) setTimeout(() => elegir(0), 0);
     return { parar, elegir, refrescar: () => { if (sel) { pintar(sel); pintarKit(sel); } } };
+  }
+
+  // ---------- ritmos: tira con un botón por patrón ----------
+  function ritmo(caja, o) {
+    const pat = o.patrones, tira = TiraRitmo.crear(caja, pat[0]);
+    const f = M.el('<div class="fila-botones"></div>'), texto = M.el('<div class="explica"></div>');
+    let lento = false, suena = -1;
+    caja.appendChild(f); caja.appendChild(texto);
+    const bs = pat.map((x, k) => boton('', () => { if (suena === k) TiraRitmo.parar(); else tocar(k); }));
+    const pintar = () => bs.forEach((b, k) => { b.innerHTML = `${k === suena ? '■' : '▶'} <span>${pat[k].nombre}</span>`; b.classList.toggle('activo', k === suena); });
+    function tocar(k) {
+      const x = pat[k];
+      tira.poner(x);
+      if (x.texto) texto.innerHTML = x.texto();
+      TiraRitmo.tocar({
+        n: x.n, vueltas: o.vueltas, paso: () => (x.paso || o.paso) * (lento ? 1.8 : 1), golpe: x.golpe,
+        casilla: tira.ahora, fin: () => { suena = -1; pintar(); }
+      });
+      suena = k; pintar();
+    }
+    bs.forEach(b => f.appendChild(b));
+    const bl = boton('<span>Despacio</span>', () => { lento = !lento; bl.classList.toggle('activo', lento); bl.setAttribute('aria-pressed', lento); });
+    bl.setAttribute('aria-pressed', 'false');
+    f.appendChild(bl);
+    pintar();
+    M.on('notacion', () => { if (suena >= 0 && pat[suena].texto) texto.innerHTML = pat[suena].texto(); });
+    return { tira };
   }
 
   // ---------- utilidades para las lecciones ----------
@@ -411,5 +462,5 @@ window.Aprende = (function () {
   // ?tono=0…11 (desde Directo, «¿Por qué suena así?»): la lección de la figura se abre en ese tono
   const tonoPedido = (() => { const v = window.Enlaces && Enlaces.recibir ? Enlaces.recibir('tono') : null; const n = parseInt(v, 10); return n >= 0 && n < 12 ? n : null; })();
 
-  return { P, posturas, viaje, fondo, acordes, frase, tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
+  return { ritmo, P, posturas, viaje, fondo, acordes, frase, tonoPedido, t, p, leccion, reto, ruedas, progreso, azar, mezclar, boton, esc, alCambiarNotacion };
 })();

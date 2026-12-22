@@ -295,3 +295,6 @@ b { font-weight: 700; }
 /* Títulos con palabras largas (sueco, neerlandés): que no ensanchen la página en móviles estrechos */
 .bloque-cab > div { min-width: 0; }
 .bloque-cab h2, .prop-titulo { overflow-wrap: break-word; }
+
+/* Tira de ritmo (tira-ritmo.css común): colores de la pizarra */
+.tira-r { --tira-fondo: var(--panel2); --tira-texto: var(--suave); --tira-sobre: var(--pizarra); --tira-acento: var(--amarilla); --tira-grave: var(--azul); --tira-aviso: var(--rosa); --tira-luz: var(--tiza); }

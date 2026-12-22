@@ -11,9 +11,10 @@ window.MusicaApp = {
   herramientas: [
     'quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi',
     'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota', 'dos-dedos', 'forma-mi',
+    'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
     'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas',
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
-  grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Improvisar', desde: 'pentatonica' }, { nombre: 'Por estilos', desde: 'estilo-flamenco' }],
+  grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Ritmos que parecen raros', desde: 'tres-tres-dos' }, { nombre: 'Improvisar', desde: 'pentatonica' }, { nombre: 'Por estilos', desde: 'estilo-flamenco' }],
 
   // «Hoy te propongo» (propuesta.js común): qué conviene saber antes de cada lección. Al añadir una lección,
   // apuntar aquí las suyas; sin apuntar, puede salir desde el primer día.
@@ -22,6 +23,8 @@ window.MusicaApp = {
     antes: {
       relativo: ['acorde'], armonicos: ['acorde'], tercera: ['acorde'], dominante: ['acorde'], figura: ['acorde'], 'modo-mi': ['dominante'],
       'cejilla-un-dedo': ['un-dedo'], decimas: ['tercera'], esqueleto: ['decimas', 'dominante'], 'una-nota': ['acorde'], 'forma-mi': ['dos-dedos'],
+      'tres-contra-cuatro': ['tres-tres-dos'], 'el-doce': ['tres-tres-dos'], 'dos-a-la-vez': ['el-doce'], 'compas-cojo': ['tres-tres-dos'],
+      'cinco-golpes': ['modo-mi'], 'pulgar-solo': ['esqueleto', 'tres-tres-dos'],
       apuntar: ['pentatonica', 'acorde'], pregunta: ['pentatonica'], 'nota-mala': ['pentatonica'], 'nota-fija': ['acorde'], 'tres-notas': ['pentatonica'],
       'estilo-flamenco': ['modo-mi'], 'estilo-blues': ['pentatonica', 'tercera'], 'estilo-son': ['tres-notas'],
       'estilo-jazz': ['esqueleto', 'apuntar'], 'estilo-autor': ['decimas']

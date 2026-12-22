@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Veintisiete lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Treinta y cuatro lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -23,23 +23,33 @@ Pocos dedos, mucho acorde (mano izquierda):
 14. **Dos dedos que viajan**: la forma de Mi menor sube con las demás cuerdas al aire.
 15. **La forma de Mi sale de paseo**: el Fa flamenco, y por qué unas posturas rozan y otras brillan.
 
+Ritmos que parecen raros (mano derecha, con la tira de ritmo común):
+
+16. **Tres, tres y dos**: ocho golpes, tres acentos y el tresillo.
+17. **Tres dedos contra cuatro pulsos**: el arpegio que se descoloca y vuelve al uno.
+18. **El doce**: grupos de tres y de dos; bulería, soleá y seguiriya en el mismo reloj.
+19. **Dos compases a la vez**: dos contra tres y la chacarera.
+20. **El compás cojo**: siete corcheas y qué hace la mano.
+21. **Cinco golpes donde caben tres**: rasgueo de tres y de cinco.
+22. **El pulgar es otro músico**: la bossa y el acorde adelantado.
+
 Improvisación:
 
-16. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
-17. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
-18. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
-19. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
-20. **No hay nota mala, hay nota quieta**: la salida está a un traste.
-21. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
-22. **Tres notas, y que cambie el ritmo**.
+23. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
+24. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
+25. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
+26. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+27. **No hay nota mala, hay nota quieta**: la salida está a un traste.
+28. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
+29. **Tres notas, y que cambie el ritmo**.
 
 Por estilos:
 
-23. **Flamenco**: la tercera de ida y la de vuelta.
-24. **Blues**: la tercera que se empuja.
-25. **Son**: tocar entre los pulsos y adelantar el acorde.
-26. **Jazz y bossa**: seguir el hilo de tercera a séptima.
-27. **Canción de autor**: la melodía acompañada en sextas.
+30. **Flamenco**: la tercera de ida y la de vuelta.
+31. **Blues**: la tercera que se empuja.
+32. **Son**: tocar entre los pulsos y adelantar el acorde.
+33. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+34. **Canción de autor**: la melodía acompañada en sextas.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos`.
 
@@ -57,7 +67,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`, incluido `acordes.js`). Lo propio de Aprende:
 `js/config.js` (window.MusicaApp), `js/guitarra.js` (mástil, círculo, posturas y sonido), `js/oido.js`
 (nota por el micrófono), `js/aprende.js` (lección, reto, ruedas, progreso), `js/lecciones-1.js`
-a `js/lecciones-6.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
+a `js/lecciones-7.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
 clave = texto en español; inglés a mano, el resto traducción automática desde el inglés).
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)
