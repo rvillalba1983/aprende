@@ -38,6 +38,8 @@
   // dónde está cada nota sin salir de los primeros trastes
   const sitio = m => m >= 64 ? [1, m - 64] : m >= 59 ? [2, m - 59] : [3, m - 55];
 
+  Object.assign(A, { activo, avisa, vueltas, luces, sitio });      // las usan también las lecciones 16
+
   // =====================================================================
   // Contar la canción con otras palabras
   // =====================================================================
