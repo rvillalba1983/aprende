@@ -73,6 +73,8 @@ cargan, suena la cuerda sintética de `Sintes`.
 
 Los retos escuchan la guitarra por el micrófono (YIN, en el navegador; no se graba ni se envía nada) o se
 responden pulsando. El progreso se guarda en el aparato.
+En cada lección, «Verme las manos» enseña la cámara en directo, como un espejo, pegada arriba mientras se sigue la lección (`espejo.js` común); no graba ni envía nada.
+
 Arriba, «Hoy te propongo» elige una lección al día (`propuesta.js` común; `propuesta` en `js/config.js`). PWA: funciona sin conexión en ordenador y móvil. 62 idiomas.
 
 Web: https://rvillalba1983.github.io/aprende/
