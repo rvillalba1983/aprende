@@ -67,7 +67,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`, incluido `acordes.js`). Lo propio de Aprende:
 `js/config.js` (window.MusicaApp), `js/guitarra.js` (mástil, círculo, posturas y sonido), `js/oido.js`
 (nota por el micrófono), `js/aprende.js` (lección, reto, ruedas, progreso), `js/lecciones-1.js`
-a `js/lecciones-6.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
+a `js/lecciones-7.js` (las lecciones), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
 clave = texto en español; inglés a mano, el resto traducción automática desde el inglés).
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)
