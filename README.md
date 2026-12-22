@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Cincuenta y nueve lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Sesenta y cuatro lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -51,36 +51,41 @@ Trucos de guitarrista:
 36. **Acordes de cuartas: ni tristes ni alegres**: una figura que se pasea sobre un bajo fijo.
 37. **Las casas raras del flamenco**: taranta, minera y granaína, con el roce de las cuerdas al aire.
 38. **El arpa de armónicos**: armónicos y notas normales alternados con las cuerdas al aire.
+39. **Campanelas: que ninguna nota se apague**: una escala con cada nota en otra cuerda.
+40. **Que cante una sola nota**: una cuerda fuerte y las demás flojas; tres mandos para mezclarlas.
+41. **El bajo que anda**: un paso por pulso y el último a un traste de la casa siguiente.
+42. **Dos guitarras sin pisarse**: qué postura toca con cada cejilla.
+43. **Tocar medio acorde**: dos cuerdas cada vez y golpes apagados; ritmo que montas tú.
 
 Improvisación:
 
-39. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
-40. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
-41. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
-42. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
-43. **No hay nota mala, hay nota quieta**: la salida está a un traste.
-44. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
-45. **Tres notas, y que cambie el ritmo**.
-46. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
-47. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
-48. **Rodear la nota**: la de arriba, la de abajo y la buena.
-49. **La misma caja en otro sitio**: tres pentatónicas sobre el mismo acorde menor.
-50. **Un solo en tres pisos**: notas, octavas y acordes con la misma melodía.
-51. **Viajar mientras suena una cuerda al aire**: mover la mano sin que se note.
-52. **Un pelo tarde, un pelo pronto**: la misma frase, corrida respecto al pulso.
+44. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
+45. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
+46. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
+47. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+48. **No hay nota mala, hay nota quieta**: la salida está a un traste.
+49. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
+50. **Tres notas, y que cambie el ritmo**.
+51. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
+52. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
+53. **Rodear la nota**: la de arriba, la de abajo y la buena.
+54. **La misma caja en otro sitio**: tres pentatónicas sobre el mismo acorde menor.
+55. **Un solo en tres pisos**: notas, octavas y acordes con la misma melodía.
+56. **Viajar mientras suena una cuerda al aire**: mover la mano sin que se note.
+57. **Un pelo tarde, un pelo pronto**: la misma frase, corrida respecto al pulso.
 
 Crear canciones:
 
-53. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
-54. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
+58. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
+59. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
 
 Por estilos:
 
-55. **Flamenco**: la tercera de ida y la de vuelta.
-56. **Blues**: la tercera que se empuja.
-57. **Son**: tocar entre los pulsos y adelantar el acorde.
-58. **Jazz y bossa**: seguir el hilo de tercera a séptima.
-59. **Canción de autor**: la melodía acompañada en sextas.
+60. **Flamenco**: la tercera de ida y la de vuelta.
+61. **Blues**: la tercera que se empuja.
+62. **Son**: tocar entre los pulsos y adelantar el acorde.
+63. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+64. **Canción de autor**: la melodía acompañada en sextas.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos` (nombre, primera lección, color y dibujo).
 
@@ -100,7 +105,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`, incluido `acordes.js`). Lo propio de Aprende:
 `js/config.js` (window.MusicaApp), `js/guitarra.js` (mástil, círculo, posturas y sonido), `js/oido.js`
 (nota por el micrófono), `js/aprende.js` (lección, reto, ruedas, progreso), `js/lecciones-1.js`
-a `js/lecciones-9.js` (las lecciones), `js/piezas.js` (escena, dibujo de la melodía y «tu rueda»), `js/app.js`, `js/dibujos.js` (el bicho de cada grupo), `css/estilo.css`, `img/` e `i18n/` (diccionarios:
+a `js/lecciones-14.js` (las lecciones), `js/piezas.js` (escena, dibujo de la melodía y «tu rueda»), `js/app.js`, `js/dibujos.js` (el bicho de cada grupo), `css/estilo.css`, `img/` e `i18n/` (diccionarios:
 clave = texto en español; inglés a mano, el resto traducción automática desde el inglés).
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)
