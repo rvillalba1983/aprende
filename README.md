@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Cincuenta lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Cincuenta y cuatro lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -46,32 +46,36 @@ Trucos de guitarrista:
 31. **Cambia el bajo, cambia el acorde**: tres cuerdas quietas y cinco acordes.
 32. **La línea que baja por dentro**: una voz que baja traste a traste, en menor, en mayor y en el bajo.
 33. **El muelle tiene dos salidas**: la sustitución de tritono, con el esqueleto del acorde.
-34. **El arpa de armónicos**: armónicos y notas normales alternados con las cuerdas al aire.
+34. **Abrir el acorde**: la tercera sube una octava y el acorde respira.
+35. **La ganzúa que abre cualquier puerta**: el acorde disminuido, cada tres trastes.
+36. **Acordes de cuartas: ni tristes ni alegres**: una figura que se pasea sobre un bajo fijo.
+37. **Las casas raras del flamenco**: taranta, minera y granaína, con el roce de las cuerdas al aire.
+38. **El arpa de armónicos**: armónicos y notas normales alternados con las cuerdas al aire.
 
 Improvisación:
 
-35. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
-36. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
-37. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
-38. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
-39. **No hay nota mala, hay nota quieta**: la salida está a un traste.
-40. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
-41. **Tres notas, y que cambie el ritmo**.
-42. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
-43. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
+39. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
+40. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
+41. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
+42. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+43. **No hay nota mala, hay nota quieta**: la salida está a un traste.
+44. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
+45. **Tres notas, y que cambie el ritmo**.
+46. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
+47. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
 
 Crear canciones:
 
-44. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
-45. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
+48. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
+49. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
 
 Por estilos:
 
-46. **Flamenco**: la tercera de ida y la de vuelta.
-47. **Blues**: la tercera que se empuja.
-48. **Son**: tocar entre los pulsos y adelantar el acorde.
-49. **Jazz y bossa**: seguir el hilo de tercera a séptima.
-50. **Canción de autor**: la melodía acompañada en sextas.
+50. **Flamenco**: la tercera de ida y la de vuelta.
+51. **Blues**: la tercera que se empuja.
+52. **Son**: tocar entre los pulsos y adelantar el acorde.
+53. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+54. **Canción de autor**: la melodía acompañada en sextas.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos` (nombre, primera lección, color y dibujo).
 

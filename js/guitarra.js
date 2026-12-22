@@ -236,7 +236,10 @@ window.Guitarra = (function () {
       cuadro = requestAnimationFrame(() => {
         const vis = envol.clientWidth, real = svg.getBoundingClientRect().width;
         if (!vis || real <= vis + 1) return;
-        const e = real / ancho, a = (x(Math.min(...ts)) - 20) * e, b = (x(Math.max(...ts)) + 20) * e;
+        const e = real / ancho, borde = l => [(x(Math.min(...l)) - 20) * e, (x(Math.max(...l)) + 20) * e];
+        let [a, b] = borde(ts);
+        const pisadas = ts.filter(t => t > 0);                // si no cabe todo, mandan los dedos y no la cuerda al aire
+        if (b - a > vis && pisadas.length) [a, b] = borde(pisadas);
         if (a >= envol.scrollLeft && b <= envol.scrollLeft + vis) return;
         envol.scrollLeft = b <= vis ? 0 : b - a > vis ? a : (a + b - vis) / 2;
       });
