@@ -15,9 +15,9 @@ window.MusicaApp = {
     'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
     'cambia-bajo', 'linea-baja', 'dos-salidas', 'abrir-acorde', 'ganzua', 'cuartas', 'casas-libres', 'arpa',
     'campanelas', 'voz-canta', 'bajo-anda', 'dos-guitarras', 'medio-acorde',
-    'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas', 'disfraces', 'mapa-solo',
+    'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas', 'disfraces', 'mapa-solo', 'contar-cancion', 'donde-empieza',
     'rodear', 'caja-vecina', 'tres-pisos', 'cuerda-aire', 'tarde-pronto',
-    'misma-melodia', 'esconder-casa',
+    'misma-melodia', 'esconder-casa', 'reloj-acordes', 'habla-canta', 'puente',
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
   // Cada grupo, con su color y su dibujo (js/dibujos.js); el índice y las lecciones los usan
   grupos: [
@@ -47,7 +47,8 @@ window.MusicaApp = {
       'abrir-acorde': ['acorde'], ganzua: ['dominante'], cuartas: ['tercera'], 'casas-libres': ['modo-mi'],
       rodear: ['apuntar'], 'caja-vecina': ['pentatonica'], 'tres-pisos': ['pentatonica'], 'tarde-pronto': ['pregunta'],
       campanelas: ['una-cuerda'], 'voz-canta': ['acorde'], 'bajo-anda': ['esqueleto'], 'dos-guitarras': ['figura'], 'medio-acorde': ['tres-tres-dos'],
-      disfraces: ['tres-notas'], 'mapa-solo': ['disfraces'], 'misma-melodia': ['acorde'], 'esconder-casa': ['figura']
+      disfraces: ['tres-notas'], 'mapa-solo': ['disfraces'], 'misma-melodia': ['acorde'], 'esconder-casa': ['figura'],
+      'contar-cancion': ['rodear'], 'donde-empieza': ['pregunta'], 'habla-canta': ['misma-melodia'], puente: ['casa-salon']
     }
   },
 

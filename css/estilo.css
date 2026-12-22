@@ -370,3 +370,13 @@ b { font-weight: 700; }
 .parejas b.dura { background: var(--rosa); color: var(--pizarra); }
 .parejas .ahora { outline: 3px solid var(--tiza); outline-offset: 1px; }
 
+
+/* El reloj de los acordes: cada acorde ocupa lo que dura */
+.reloj { display: flex; gap: 4px; max-width: 620px; margin: 12px 0; direction: ltr; }
+.reloj > * { flex: var(--n) 1 0; min-width: 0; min-height: 54px; padding: 4px 2px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel2); color: var(--tiza); font-weight: 700; display: grid; place-content: center; text-align: center; overflow: hidden; }
+.reloj small { color: var(--suave); font: 500 .75rem 'DM Mono', monospace; }
+.reloj .ahora { background: var(--amarilla); border-color: var(--amarilla); color: var(--pizarra); }
+.reloj .ahora small { color: var(--pizarra); }
+.reloj:has(> :nth-child(7)) { gap: 3px; font-size: .78rem; }
+.reloj button { min-width: 42px; }
+.mapa-2 { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }

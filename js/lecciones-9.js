@@ -409,6 +409,7 @@
       marcas: o.ver ? l.map((a, i) => [i * d, () => o.ver(i)]) : [], alFin: o.ver ? () => o.ver(-1) : null
     });
   }
+  Object.assign(A, { tiraAcordes, pasada, enTono });           // las usan también las lecciones 15
   A.leccion({
     id: 'esconder-casa', titulo: 'Esconder la casa',
     resumen: 'La estrofa da vueltas sin tocar el acorde de casa. Cuando el estribillo cae por fin en él, se enciende la luz.',
