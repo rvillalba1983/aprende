@@ -15,5 +15,18 @@ window.MusicaApp = {
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
   grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Improvisar', desde: 'pentatonica' }, { nombre: 'Por estilos', desde: 'estilo-flamenco' }],
 
+  // «Hoy te propongo» (propuesta.js común): qué conviene saber antes de cada lección. Al añadir una lección,
+  // apuntar aquí las suyas; sin apuntar, puede salir desde el primer día.
+  propuesta: {
+    progreso: 'progreso-lecciones',
+    antes: {
+      relativo: ['acorde'], armonicos: ['acorde'], tercera: ['acorde'], dominante: ['acorde'], figura: ['acorde'], 'modo-mi': ['dominante'],
+      'cejilla-un-dedo': ['un-dedo'], decimas: ['tercera'], esqueleto: ['decimas', 'dominante'], 'una-nota': ['acorde'], 'forma-mi': ['dos-dedos'],
+      apuntar: ['pentatonica', 'acorde'], pregunta: ['pentatonica'], 'nota-mala': ['pentatonica'], 'nota-fija': ['acorde'], 'tres-notas': ['pentatonica'],
+      'estilo-flamenco': ['modo-mi'], 'estilo-blues': ['pentatonica', 'tercera'], 'estilo-son': ['tres-notas'],
+      'estilo-jazz': ['esqueleto', 'apuntar'], 'estilo-autor': ['decimas']
+    }
+  },
+
   notacion: null                    // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma
 };

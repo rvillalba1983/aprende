@@ -273,3 +273,25 @@ b { font-weight: 700; }
 .casillas .nota { background: var(--amarilla); color: var(--pizarra); }
 .casillas .antes { background: var(--rosa); color: var(--pizarra); }
 .casillas .ahora { outline: 3px solid var(--azul); outline-offset: 1px; }
+
+/* «Hoy te propongo» (propuesta.js común) */
+.prop { position: relative; z-index: 2; max-width: 640px; margin: 14px 0 6px; padding: 14px 18px 16px; border: 1px dashed var(--amarilla); border-radius: var(--radio); background: var(--panel); }
+.prop-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.prop-hoy { font: 700 .78rem 'DM Sans', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--amarilla); }
+.prop-ocultar { min-height: 44px; margin: -8px 0; padding: 4px 0 4px 10px; border: 0; background: none; color: var(--suave); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.prop-ocultar:hover { color: var(--tiza); }
+.prop-tipo { margin: 4px 0 2px; font-size: .92rem; font-weight: 600; color: var(--verde); }
+.prop-tipo.prop-reto { color: var(--rosa); }
+.prop-tipo.prop-repaso { color: var(--azul); }
+.prop-tipo.prop-sorpresa { color: var(--amarilla); }
+.prop-titulo { margin: 0; font-size: 1.5rem; color: var(--tiza); }
+.prop-resumen { margin: 4px 0 0; color: var(--suave); font-size: .97rem; }
+.prop-hecha { margin: 8px 0 0; color: var(--verde); font-weight: 600; }
+.prop-botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.prop-ir { background: var(--amarilla); border-color: var(--amarilla); color: var(--pizarra); text-decoration: none; }
+.prop.prop-cerrada { padding: 0; border: 0; background: none; }
+.prop-abrir { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px dashed var(--amarilla); background: transparent; color: var(--amarilla); font-weight: 600; }
+
+/* Títulos con palabras largas (sueco, neerlandés): que no ensanchen la página en móviles estrechos */
+.bloque-cab > div { min-width: 0; }
+.bloque-cab h2, .prop-titulo { overflow-wrap: break-word; }
