@@ -341,3 +341,13 @@ b { font-weight: 700; }
 .termo { display: grid; gap: 4px; max-width: 420px; margin: 12px 0; }
 .termo .boton { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; text-align: start; }
 .termo i { flex: none; width: 44px; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--amarilla) calc(100% - var(--k) * 14%), #2B3A5C); }
+
+/* Un pelo tarde, un pelo pronto: los golpes arriba y las notas abajo, corridas lo que suenan */
+.desfase { display: grid; gap: 6px; max-width: 460px; margin: 12px 0; }
+.desfase > div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; gap: 8px; font-weight: 600; }
+.desfase span { overflow-wrap: anywhere; }
+.desfase > div > div { position: relative; height: 34px; direction: ltr; border-radius: 8px; background: var(--panel2); overflow: hidden; }
+.desfase i { position: absolute; top: 4px; bottom: 4px; width: 8px; border-radius: 4px; transition: left .2s; }
+.desfase .golpe { background: var(--azul); }
+.desfase .nota { background: var(--amarilla); }
+.desfase .ahora { outline: 3px solid var(--tiza); }

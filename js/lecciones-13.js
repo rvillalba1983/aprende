@@ -390,13 +390,36 @@
   // =====================================================================
   // Un pelo tarde, un pelo pronto
   // =====================================================================
-  const PULSO = 0.7, RELOJ = [[2, 5, 0.7], [2, 8, 0.35], [2, 5, 0.35], [3, 7, 0.7], [4, 7, 0.7]];   // en la caja de La menor
-  const MOMENTOS = [[-0.1, 'Pronto', 'Empuja. Suena a ganas, y si te pasas, a prisa.'], [0, 'Clavada', 'Justo en el pulso. Firme y limpia.'], [0.12, 'Tarde', 'Descansa. Suena a quien no tiene ninguna prisa.']];
-  // cuatro golpes de aviso y la frase corrida `q` segundos respecto al pulso
-  function corrida(q, o) {
+  // Una nota por pulso y sin acorde debajo: así cada nota se compara con su golpe. Lito no oía la diferencia
+  // (22-dic) porque el golpe sonaba cuatro veces más flojo que la guitarra y el acorde tapaba la entrada.
+  const PULSO = 0.8, RELOJ = [[2, 5], [2, 8], [2, 5], [3, 7]];              // en la caja de La menor
+  const MOMENTOS = [[-0.16, 'Pronto', 'Empuja. Suena a ganas, y si te pasas, a prisa.'], [0, 'Clavada', 'Justo en el pulso. Firme y limpia.'], [0.16, 'Tarde', 'Descansa. Suena a quien no tiene ninguna prisa.']];
+  // cuatro golpes de aviso y la frase, una vez por cada valor de `qs`, corrida esos segundos respecto al pulso
+  function corrida(qs, o) {
     o = o || {};
-    const t0 = 4 * PULSO, golpes = Array.from({ length: 8 }, (_, i) => [i * PULSO, i % 4 ? 0.45 : 0.7, i % 4 ? 2200 : 1300]);
-    junta([[t0, LAm, 4 * PULSO, 0.14]], [frase(RELOJ, { t: t0 + q, m: o.m, vol: 0.55 })], { golpes });
+    const n = 4 + 4 * qs.length, notas = [], marcas = [];
+    const golpes = Array.from({ length: n }, (_, i) => [i * PULSO, 1.3, i % 4 ? 2400 : 1700]);
+    qs.forEach((q, k) => {
+      const t0 = (4 + 4 * k) * PULSO;
+      if (o.vuelta) marcas.push([t0 - 0.3, () => o.vuelta(k)]);
+      RELOJ.forEach(([c, tr], i) => {
+        const s = t0 + i * PULSO;
+        notas.push([s + q, G.midi(c, tr), 0.4, 0.42]);
+        if (o.m) marcas.push([s + q, () => o.m.destello(c, tr)]);
+        if (o.d) marcas.push([s, () => o.d.golpe(i)], [s + q, () => o.d.nota(i)]);
+      });
+    });
+    A.escena({ notas, golpes, marcas, alFin: () => { if (o.d) o.d.apagar(); } });
+  }
+  // el dibujo: arriba los cuatro golpes, abajo las cuatro notas, corridas lo mismo que suenan
+  function dibujaPulso(cj) {
+    const el = div(cj, 'desfase'), fl = ['Pulso', 'Frase'].map(x => div(el, '', `<span>${x}</span><div translate="no" aria-hidden="true"></div>`));
+    const pon = (caja, clase) => RELOJ.map((_, i) => { const x = document.createElement('i'); x.className = clase; x.style.left = (10 + i * 23) + '%'; caja.lastElementChild.appendChild(x); return x; });
+    const gs = pon(fl[0], 'golpe'), ns = pon(fl[1], 'nota'), luz = (l, k) => l.forEach((x, i) => x.classList.toggle('ahora', i === k));
+    return {
+      poner(q) { ns.forEach((x, i) => { x.style.left = (10 + (i + q / PULSO) * 23) + '%'; }); },
+      golpe: i => luz(gs, i), nota: i => luz(ns, i), apagar() { luz(gs, -1); luz(ns, -1); }
+    };
   }
   A.leccion({
     id: 'tarde-pronto', titulo: 'Un pelo tarde, un pelo pronto',
@@ -405,22 +428,26 @@
       escena: 'Tocas las notas correctas y a tiempo, y aun así tu frase suena a máquina.',
       como: 'Es alguien que entra en una sala. Quien llega con calma parece el dueño; quien llega corriendo contagia los nervios. El reloj es el mismo para los dos.',
       podras: ['Cambiar el carácter de una frase sin cambiar una nota.', 'Oír si vas por delante o por detrás del pulso.', 'Relajar un solo que suena con prisa.'],
-      oir: { texto: 'Cuatro golpes y la frase, un pelo tarde.', fn: () => corrida(0.12) }
+      oir: { texto: 'Cuatro golpes, la frase clavada y la misma frase tarde.', fn: () => corrida([0, 0.16]) }
     },
     pasos: [
       { crear(cj) {
-        cj.insertAdjacentHTML('beforeend', p('Cuatro golpes de aviso y entra la frase. El pulso no se mueve nunca; la que se corre es la frase.'));
-        const f = fila(cj), m = G.mastil(cj, { trastes: 9 }), texto = div(cj, 'explica');
+        cj.insertAdjacentHTML('beforeend', p('Cuatro golpes de aviso y entra la frase. El pulso no se mueve nunca; la que se corre es la frase.') +
+          p('Con cada golpe cae una nota. Si va clavada, los oyes a la vez, como uno solo. Si va corrida, oyes dos: primero uno y enseguida el otro.'));
+        const f = fila(cj), d = dibujaPulso(cj), texto = div(cj, 'explica'), m = G.mastil(cj, { trastes: 9 });
+        const di = i => { d.poner(MOMENTOS[i][0]); texto.innerHTML = p(MOMENTOS[i][2]); };
         const ver = () => m.marcar(A.caja(9).pts);
-        const bs = MOMENTOS.map(([q, tx, expl], i) => boton(`▶ <span>${tx}</span>`, () => { activo(bs, i); corrida(q, { m }); texto.innerHTML = p(expl); }));
+        const bs = MOMENTOS.map(([q, tx], i) => boton(`▶ <span>${tx}</span>`, () => { activo(bs, i); di(i); corrida([q], { m, d }); }));
         [1, 2, 0].forEach(i => f.appendChild(bs[i]));
+        const orden = [1, 2, 0];
+        f.appendChild(boton('▶ <span>Las tres seguidas</span>', () => { activo(bs, 1); di(1); corrida(orden.map(i => MOMENTOS[i][0]), { m, d, vuelta: k => { activo(bs, orden[k]); di(orden[k]); } }); }));
         ver(); A.alCambiarNotacion(ver);
       } },
       { crear(cj) {
         cj.insertAdjacentHTML('beforeend', p('¿Cuánto es un pelo? Mucho menos de lo que parece. Muévela tú y busca el punto en el que deja de sonar relajada y empieza a sonar mal.'));
-        const NIV = [[-0.2, 'Demasiado pronto', 'Ya no empuja: parece que te has equivocado de entrada.'], [-0.1, 'Un pelo pronto', 'Aprieta y el oído lo acepta.'], [0, 'Clavada', 'Encima del golpe.'], [0.07, 'Un pelo tarde', 'Casi no se nota que vas tarde. Se nota que vas con calma.'], [0.12, 'Bastante tarde', 'Muy recostada, de blues lento.'], [0.24, 'Demasiado tarde', 'Ya no suena a calma: suena a que has perdido el sitio.']];
-        const f = fila(cj), texto = div(cj, 'explica');
-        const bs = NIV.map(([q, tx, expl], i) => boton(`▶ <span>${tx}</span>`, () => { activo(bs, i); corrida(q); texto.innerHTML = p(expl) + (q ? p(q > 0 ? '{n1} milésimas de segundo después del golpe.' : '{n1} milésimas de segundo antes del golpe.', { n1: Math.round(Math.abs(q) * 1000) }) : ''); }));
+        const NIV = [[-0.28, 'Demasiado pronto', 'Ya no empuja: parece que te has equivocado de entrada.'], [-0.12, 'Un pelo pronto', 'Aprieta y el oído lo acepta.'], [0, 'Clavada', 'Encima del golpe.'], [0.08, 'Un pelo tarde', 'Casi no se nota que vas tarde. Se nota que vas con calma.'], [0.16, 'Bastante tarde', 'Muy recostada, de blues lento.'], [0.3, 'Demasiado tarde', 'Ya no suena a calma: suena a que has perdido el sitio.']];
+        const f = fila(cj), d = dibujaPulso(cj), texto = div(cj, 'explica');
+        const bs = NIV.map(([q, tx, expl], i) => boton(`▶ <span>${tx}</span>`, () => { activo(bs, i); d.poner(q); corrida([q], { d }); texto.innerHTML = p(expl) + (q ? p(q > 0 ? '{n1} milésimas de segundo después del golpe.' : '{n1} milésimas de segundo antes del golpe.', { n1: Math.round(Math.abs(q) * 1000) }) : ''); }));
         bs.forEach(b => f.appendChild(b));
       } },
       { crear(cj) {
@@ -432,7 +459,7 @@
             let k; do { k = A.azar(3); } while (k === antes); antes = k;
             return {
               tipo: 'opcion', respuesta: k, opciones: MOMENTOS.map(([, texto], v) => ({ v, texto })),
-              texto: p('¿Va pronto, clavada o tarde?'), respuestaHtml: t(MOMENTOS[k][1]), sonar: () => corrida(MOMENTOS[k][0] * 1.15)
+              texto: p('¿Va pronto, clavada o tarde?'), respuestaHtml: t(MOMENTOS[k][1]), sonar: () => corrida([MOMENTOS[k][0]])
             };
           }
         });
