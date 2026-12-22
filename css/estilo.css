@@ -330,3 +330,14 @@ b { font-weight: 700; }
 .vestir .nota-v.ahora { outline: 3px solid var(--tiza); outline-offset: 1px; }
 .vestir button { min-height: 44px; padding: 4px 2px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel2); color: var(--tiza); font-weight: 700; }
 .vestir button.activo { background: var(--azul); border-color: var(--azul); color: var(--pizarra); }
+
+/* La casa, el salón y la puerta: tres habitaciones con sus acordes */
+.cuartos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 620px; margin: 12px 0; }
+.cuartos > div { display: flex; flex-direction: column; gap: 8px; padding: 10px 8px; border: 1px solid var(--borde); border-radius: 12px; }
+.cuartos h4 { margin: 0; font-size: .95rem; overflow-wrap: anywhere; }
+.cuartos .boton { width: 100%; padding-inline: 4px; }
+
+/* El termómetro de los modos: de más luz a más sombra */
+.termo { display: grid; gap: 4px; max-width: 420px; margin: 12px 0; }
+.termo .boton { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; text-align: start; }
+.termo i { flex: none; width: 44px; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--amarilla) calc(100% - var(--k) * 14%), #2B3A5C); }
