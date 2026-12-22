@@ -238,8 +238,8 @@ window.Guitarra = (function () {
         if (!vis || real <= vis + 1) return;
         const e = real / ancho, borde = l => [(x(Math.min(...l)) - 20) * e, (x(Math.max(...l)) + 20) * e];
         let [a, b] = borde(ts);
-        const pisadas = ts.filter(t => t > 0);                // si no cabe todo, mandan los dedos y no la cuerda al aire
-        if (b - a > vis && pisadas.length) [a, b] = borde(pisadas);
+        const pisadas = ts.filter(t => t > 0);                // si no cabe todo pero los dedos sí, mandan ellos y no la cuerda al aire
+        if (b - a > vis && pisadas.length) { const [c, d] = borde(pisadas); if (d - c <= vis) [a, b] = [c, d]; }
         if (a >= envol.scrollLeft && b <= envol.scrollLeft + vis) return;
         envol.scrollLeft = b <= vis ? 0 : b - a > vis ? a : (a + b - vis) / 2;
       });

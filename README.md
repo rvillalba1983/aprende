@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Cincuenta y cuatro lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Cincuenta y nueve lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -63,19 +63,24 @@ Improvisación:
 45. **Tres notas, y que cambie el ritmo**.
 46. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
 47. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
+48. **Rodear la nota**: la de arriba, la de abajo y la buena.
+49. **La misma caja en otro sitio**: tres pentatónicas sobre el mismo acorde menor.
+50. **Un solo en tres pisos**: notas, octavas y acordes con la misma melodía.
+51. **Viajar mientras suena una cuerda al aire**: mover la mano sin que se note.
+52. **Un pelo tarde, un pelo pronto**: la misma frase, corrida respecto al pulso.
 
 Crear canciones:
 
-48. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
-49. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
+53. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
+54. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
 
 Por estilos:
 
-50. **Flamenco**: la tercera de ida y la de vuelta.
-51. **Blues**: la tercera que se empuja.
-52. **Son**: tocar entre los pulsos y adelantar el acorde.
-53. **Jazz y bossa**: seguir el hilo de tercera a séptima.
-54. **Canción de autor**: la melodía acompañada en sextas.
+55. **Flamenco**: la tercera de ida y la de vuelta.
+56. **Blues**: la tercera que se empuja.
+57. **Son**: tocar entre los pulsos y adelantar el acorde.
+58. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+59. **Canción de autor**: la melodía acompañada en sextas.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos` (nombre, primera lección, color y dibujo).
 

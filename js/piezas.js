@@ -1,10 +1,11 @@
 /*
  * piezas.js — Aprende: piezas que usan varias lecciones de trucos, solos y canciones (Lito, 22-dic).
  *
- * Aprende.escena({acordes, notas, armonicos, marcas, alFin}) -> {parar}   acordes, melodía y luces en un mismo reloj.
+ * Aprende.escena({acordes, notas, armonicos, golpes, marcas, alFin}) -> {parar}   acordes, melodía y luces en un mismo reloj.
  *     Tiempos en segundos desde el principio. Solo suena una escena a la vez: empezar otra calla la anterior.
  *     acordes:   [[seg, postura | [pc, q], dura, vol, arp]…]   arp: segundos entre cuerdas (si no, rasgueo)
  *     notas:     [[seg, midi, dura, vol]…]     armonicos: igual, con sonido de armónico
+ *     golpes:    [[seg, vol, frec]…]   golpe seco sin nota, para marcar el pulso
  *     marcas:    [[seg, fn]…]                  alFin(): al acabar o al callarla
  * Aprende.callar()                       calla la escena que suene
  * Aprende.notasDe([[midi | null, segundos]…], {t, vol, dura}) -> [[seg, midi, dura, vol]…]   una frase, para `notas`
@@ -32,6 +33,7 @@
     });
     (o.notas || []).forEach(([seg, m, dura = 1, vol = 0.5]) => { suenan.push(G.pulsar(m, { t: t0 + seg, vol, dur: dura })); apunta(seg, dura); });
     (o.armonicos || []).forEach(([seg, m, dura = 2.6, vol = 0.28]) => { suenan.push(G.armonico(m, { t: t0 + seg, vol, dur: dura })); apunta(seg, dura); });
+    (o.golpes || []).forEach(([seg, vol, frec]) => { suenan.push(window.TiraRitmo.seco(t0 + seg, { vol, frec })); apunta(seg, 0.1); });
     (o.marcas || []).forEach(([seg, fn]) => { ids.push(setTimeout(fn, (seg + 0.08) * 1000)); apunta(seg, 0); });
     const yo = {
       parar() {
