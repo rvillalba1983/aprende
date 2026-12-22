@@ -222,7 +222,7 @@ I18N.add({
 "Doce pulsos iguales en cinco grupos: dos largos y tres cortos. Es el reloj de medio flamenco.": "十二個均等的拍點分成五組：兩組長，三組短。它是半個弗拉門戈的時鐘。",
 "Donde subía, baja lo mismo. La forma se reconoce y la dirección sorprende.": "原來往上的，現在往下同樣多。形狀認得出，方向讓人意外。",
 "Dos acordes comparten las notas que tiran hacia casa. Cambia uno por otro y el bajo baja traste a traste.": "兩個和弦共用那些拉著你回家的音。互相替換，低音就一格一格往下走。",
-"Dos acordes en bucle bastan para vivir dentro de un color. Improvisa con las notas del mástil y párate en la rosa: es la que le da el nombre.": "兩個和絃迴圈，就足夠住進一種色彩裡。用指板上的音即興，停在粉色音上：它給這種色彩命名。",
+"Dos acordes en bucle bastan para vivir dentro de un color. Improvisa con las notas del mástil y párate en la rosa: es la que le da el nombre.": "兩個和絃循環，就足夠住進一種色彩裡。用指板上的音即興，停在粉色音上：它給這種色彩命名。",
 "Dos acordes por vuelta: uno para los grupos de tres y otro para los de dos. Empieza dando solo los cinco acentos.": "每圈兩個和絃：一個給三拍組，一個給兩拍組。先只彈五個重音。",
 "Dos canciones usan los mismos acordes y una suena alegre y la otra triste. O te piden tocar algo en menor y no sabes por dónde empezar.": "兩首歌用的是同樣的和弦，一首聽起來歡快，一首聽起來憂傷。或者有人讓你彈點小調的東西，你卻不知道從哪兒開始。",
 "Dos compases a la vez": "兩種節拍同時進行",
