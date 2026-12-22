@@ -1,7 +1,7 @@
 # Aprende
 
 Teoría musical explicada de otra forma, sobre el mástil de la guitarra española y acústica, para quien ya
-toca algo. Cuarenta y dos lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
+toca algo. Cincuenta lecciones vivas. Cada una empieza con «¿Para qué te sirve?» (una escena real, una comparación,
 lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre · Mira y escucha · Reto · Úsalo):
 
 1. **El círculo de quintas**: ya está en las cuerdas al aire y en la postura del power chord; la nota que cambia al girar.
@@ -12,58 +12,66 @@ lo que podrás hacer y un ejemplo que suena) y sigue en cuatro pasos (Descubre �
 6. **El muelle de la dominante**: el tritono que se suelta moviendo dos dedos un traste.
 7. **Una canción es una figura**: grados en números, la figura que se mueve por el mástil y la cejilla.
 8. **La casa con la puerta a un traste**: el modo de Mi flamenco, la cadencia andaluza y los toques.
+9. **La escala en una sola cuerda**: la escala es una fila de saltos de dos trastes y de uno.
+10. **La misma nota en cinco sitios**: misma altura, otro color; mover una frase a otra zona.
+11. **Un acorde, cinco formas**: las posturas de Do, La, Sol, Mi y Re subidas por el mástil.
+12. **Las séptimas: una nota más**: bajar la casa un traste (maj7) o dos (7 y m7).
+13. **La casa, el salón y la puerta**: tónica, subdominante y dominante; cambiar un acorde por otro de su habitación.
+14. **Un muelle para cada acorde**: dominantes secundarias.
+15. **Un acorde prestado del vecino**: acordes del tono menor con la misma casa.
+16. **El termómetro de los modos**: de lidio a locrio, bajando una nota cada vez.
 
 Pocos dedos, mucho acorde (mano izquierda):
 
-9. **Un dedo, cuatro acordes**: tres cuerdas al aire y un dedo en la 1ª (6, 7, maj7 y mayor).
-10. **La cejilla de un dedo**: un dedo sobre tres cuerdas es siempre un acorde mayor.
-11. **Dos notas que valen por un acorde**: décimas; mayor o menor según la distancia entre los dedos.
-12. **El esqueleto del acorde**: tercera y séptima; un blues moviendo dos dedos un traste.
-13. **Cambiar una sola nota**: los siete acordes de Do en tres cuerdas, enlazados.
-14. **Dos dedos que viajan**: la forma de Mi menor sube con las demás cuerdas al aire.
-15. **La forma de Mi sale de paseo**: el Fa flamenco, y por qué unas posturas rozan y otras brillan.
+17. **Un dedo, cuatro acordes**: tres cuerdas al aire y un dedo en la 1ª (6, 7, maj7 y mayor).
+18. **La cejilla de un dedo**: un dedo sobre tres cuerdas es siempre un acorde mayor.
+19. **Dos notas que valen por un acorde**: décimas; mayor o menor según la distancia entre los dedos.
+20. **El esqueleto del acorde**: tercera y séptima; un blues moviendo dos dedos un traste.
+21. **Cambiar una sola nota**: los siete acordes de Do en tres cuerdas, enlazados.
+22. **Dos dedos que viajan**: la forma de Mi menor sube con las demás cuerdas al aire.
+23. **La forma de Mi sale de paseo**: el Fa flamenco, y por qué unas posturas rozan y otras brillan.
 
 Ritmos que parecen raros (mano derecha, con la tira de ritmo común):
 
-16. **Tres, tres y dos**: ocho golpes, tres acentos y el tresillo.
-17. **Tres dedos contra cuatro pulsos**: el arpegio que se descoloca y vuelve al uno.
-18. **El doce**: grupos de tres y de dos; bulería, soleá y seguiriya en el mismo reloj.
-19. **Dos compases a la vez**: dos contra tres y la chacarera.
-20. **El compás cojo**: siete corcheas y qué hace la mano.
-21. **Cinco golpes donde caben tres**: rasgueo de tres y de cinco.
-22. **El pulgar es otro músico**: la bossa y el acorde adelantado.
+24. **Tres, tres y dos**: ocho golpes, tres acentos y el tresillo.
+25. **Tres dedos contra cuatro pulsos**: el arpegio que se descoloca y vuelve al uno.
+26. **El doce**: grupos de tres y de dos; bulería, soleá y seguiriya en el mismo reloj.
+27. **Dos compases a la vez**: dos contra tres y la chacarera.
+28. **El compás cojo**: siete corcheas y qué hace la mano.
+29. **Cinco golpes donde caben tres**: rasgueo de tres y de cinco.
+30. **El pulgar es otro músico**: la bossa y el acorde adelantado.
 
 Trucos de guitarrista:
 
-23. **Cambia el bajo, cambia el acorde**: tres cuerdas quietas y cinco acordes.
-24. **La línea que baja por dentro**: una voz que baja traste a traste, en menor, en mayor y en el bajo.
-25. **El muelle tiene dos salidas**: la sustitución de tritono, con el esqueleto del acorde.
-26. **El arpa de armónicos**: armónicos y notas normales alternados con las cuerdas al aire.
+31. **Cambia el bajo, cambia el acorde**: tres cuerdas quietas y cinco acordes.
+32. **La línea que baja por dentro**: una voz que baja traste a traste, en menor, en mayor y en el bajo.
+33. **El muelle tiene dos salidas**: la sustitución de tritono, con el esqueleto del acorde.
+34. **El arpa de armónicos**: armónicos y notas normales alternados con las cuerdas al aire.
 
 Improvisación:
 
-27. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
-28. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
-29. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
-30. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
-31. **No hay nota mala, hay nota quieta**: la salida está a un traste.
-32. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
-33. **Tres notas, y que cambie el ritmo**.
-34. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
-35. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
+35. **Cinco notas que no chirrían**: la pentatónica menor y su caja de cuatro trastes, que se mueve entera.
+36. **Las piedras del río**: apuntar a las notas del acorde que suena (cambian con cada acorde de la rueda).
+37. **Improvisar es conversar**: pregunta y respuesta; la app pregunta y tú contestas en el silencio.
+38. **Encontrar la casa de una canción**: por la 6ª cuerda, sin saber los acordes.
+39. **No hay nota mala, hay nota quieta**: la salida está a un traste.
+40. **Una nota para toda la canción**: la misma nota cambia de papel con cada acorde.
+41. **Tres notas, y que cambie el ritmo**.
+42. **Una idea, cinco disfraces**: más arriba, al revés, en espejo, estirada y encogida.
+43. **El mapa de un solo**: presenta, crece, la cima y vuelve; la app improvisa el mapa que dibujas.
 
 Crear canciones:
 
-36. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
-37. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
+44. **La misma melodía, otros acordes**: vestir una melodía con acordes distintos.
+45. **Esconder la casa**: la estrofa esquiva el acorde de casa y el estribillo lo estrena.
 
 Por estilos:
 
-38. **Flamenco**: la tercera de ida y la de vuelta.
-39. **Blues**: la tercera que se empuja.
-40. **Son**: tocar entre los pulsos y adelantar el acorde.
-41. **Jazz y bossa**: seguir el hilo de tercera a séptima.
-42. **Canción de autor**: la melodía acompañada en sextas.
+46. **Flamenco**: la tercera de ida y la de vuelta.
+47. **Blues**: la tercera que se empuja.
+48. **Son**: tocar entre los pulsos y adelantar el acorde.
+49. **Jazz y bossa**: seguir el hilo de tercera a séptima.
+50. **Canción de autor**: la melodía acompañada en sextas.
 
 El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos` (nombre, primera lección, color y dibujo).
 

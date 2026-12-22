@@ -10,6 +10,7 @@ window.MusicaApp = {
   // Lecciones que salen, en este orden (ids de Musica.registrar)
   herramientas: [
     'quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi',
+    'una-cuerda', 'cinco-sitios', 'cinco-formas', 'septimas', 'casa-salon', 'otro-muelle', 'prestados', 'termometro',
     'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota', 'dos-dedos', 'forma-mi',
     'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
     'cambia-bajo', 'linea-baja', 'dos-salidas', 'arpa',
@@ -32,6 +33,8 @@ window.MusicaApp = {
     progreso: 'progreso-lecciones',
     antes: {
       relativo: ['acorde'], armonicos: ['acorde'], tercera: ['acorde'], dominante: ['acorde'], figura: ['acorde'], 'modo-mi': ['dominante'],
+      'cinco-formas': ['acorde'], septimas: ['acorde'], 'casa-salon': ['dominante', 'figura'], 'otro-muelle': ['casa-salon', 'septimas'],
+      prestados: ['tercera', 'casa-salon'], termometro: ['una-cuerda'],
       'cejilla-un-dedo': ['un-dedo'], decimas: ['tercera'], esqueleto: ['decimas', 'dominante'], 'una-nota': ['acorde'], 'forma-mi': ['dos-dedos'],
       'tres-contra-cuatro': ['tres-tres-dos'], 'el-doce': ['tres-tres-dos'], 'dos-a-la-vez': ['el-doce'], 'compas-cojo': ['tres-tres-dos'],
       'cinco-golpes': ['modo-mi'], 'pulgar-solo': ['esqueleto', 'tres-tres-dos'],
