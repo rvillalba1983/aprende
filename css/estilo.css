@@ -85,6 +85,10 @@ b { font-weight: 700; }
 .bloque-cab p { margin: 4px 0 0; color: var(--suave); font-size: .97rem; }
 .nota, .tenue { color: var(--suave); font-size: .92rem; }
 
+.espejo-fila { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.espejo-b { display: inline-flex; align-items: center; gap: 8px; }
+.espejo-b[aria-pressed="true"] { background: var(--amarilla); color: var(--pizarra); border-color: var(--amarilla); }
+.espejo { --espejo-fondo: var(--panel2); --espejo-tinta: var(--tiza); --espejo-acento: var(--amarilla); }
 .pasos { display: flex; gap: 6px; margin: 4px 0 16px; border-bottom: 1px dashed var(--borde); padding-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
 .pasos::-webkit-scrollbar { display: none; }
 .paso-b { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--suave); font-weight: 600; }
