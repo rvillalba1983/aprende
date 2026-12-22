@@ -65,7 +65,7 @@ Por estilos:
 41. **Jazz y bossa**: seguir el hilo de tercera a séptima.
 42. **Canción de autor**: la melodía acompañada en sextas.
 
-El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos`.
+El número de cada lección sale del orden de `herramientas` en `js/config.js`, y los grupos, de `grupos` (nombre, primera lección, color y dibujo).
 
 Sonido: guitarra española con muestras de cuerdas de nailon (`sonidos/nylon/`, FluidR3_GM de Frank Wen vía
 gleitz/midi-js-soundfonts, CC BY 3.0; una muestra cada 3 semitonos, afinada con playbackRate). Mientras
@@ -83,7 +83,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`, incluido `acordes.js`). Lo propio de Aprende:
 `js/config.js` (window.MusicaApp), `js/guitarra.js` (mástil, círculo, posturas y sonido), `js/oido.js`
 (nota por el micrófono), `js/aprende.js` (lección, reto, ruedas, progreso), `js/lecciones-1.js`
-a `js/lecciones-9.js` (las lecciones), `js/piezas.js` (escena, dibujo de la melodía y «tu rueda»), `js/app.js`, `css/estilo.css`, `img/` e `i18n/` (diccionarios:
+a `js/lecciones-9.js` (las lecciones), `js/piezas.js` (escena, dibujo de la melodía y «tu rueda»), `js/app.js`, `js/dibujos.js` (el bicho de cada grupo), `css/estilo.css`, `img/` e `i18n/` (diccionarios:
 clave = texto en español; inglés a mano, el resto traducción automática desde el inglés).
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)

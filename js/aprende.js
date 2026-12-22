@@ -56,6 +56,12 @@ window.Aprende = (function () {
   const PASOS = ['Descubre', 'Mira y escucha', 'Reto', 'Úsalo'];
   // el número sale del orden de config.js: al añadir lecciones a un grupo se renumeran solas
   const numero = id => (M.APP.herramientas || []).indexOf(id) + 1;
+  // contador del grupo en el índice: superadas / todas (solo el total mientras no hay ninguna)
+  function contar(g) {
+    if (!g) return;
+    const n = g.querySelectorAll('.ind.hecha').length, de = g.querySelectorAll('.ind').length;
+    g.querySelector('.ind-g-n').textContent = n ? n + '/' + de : de;
+  }
   function leccion(L) {
     M.registrar({
       id: L.id,
@@ -97,7 +103,10 @@ window.Aprende = (function () {
           const b = barra.children[2];
           if (b) b.classList.toggle('superado', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
           const ind = document.querySelector(`#indice a[href="#h-${L.id}"]`);
-          if (ind) ind.classList.toggle('hecha', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
+          if (ind) {
+            ind.classList.toggle('hecha', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
+            contar(ind.closest('.ind-g'));
+          }
         }
         M.on('progreso', d => { if (d.id === L.id) marca(); });
         M.on('propuesta', d => { if (d.id === L.id && d.tipo === 'reto') abrir(2); });   // «Hoy te propongo»: directo al reto
