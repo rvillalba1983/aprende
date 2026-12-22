@@ -40,6 +40,7 @@ window.Aprende = (function () {
       const tdo = progreso.todo();
       const antes = tdo[id];
       if (!antes || aciertos >= antes.aciertos) tdo[id] = { aciertos, de, cuando: Date.now() };
+      else if (aciertos >= Math.ceil(de * 0.8)) antes.cuando = Date.now();     // repasada: se queda la mejor nota
       M.ajustes.set('progreso-lecciones', tdo);
       M.emitir('progreso', { id });
     }
@@ -92,6 +93,7 @@ window.Aprende = (function () {
           if (ind) ind.classList.toggle('hecha', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
         }
         M.on('progreso', d => { if (d.id === L.id) marca(); });
+        M.on('propuesta', d => { if (d.id === L.id && d.tipo === 'reto') abrir(2); });   // «Hoy te propongo»: directo al reto
         setTimeout(marca, 0);
         abrir(0);
       }
