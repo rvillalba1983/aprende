@@ -15,6 +15,7 @@ window.MusicaApp = {
     'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
     'cambia-bajo', 'linea-baja', 'dos-salidas', 'abrir-acorde', 'ganzua', 'cuartas', 'casas-libres', 'arpa',
     'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas', 'disfraces', 'mapa-solo',
+    'rodear', 'caja-vecina', 'tres-pisos', 'cuerda-aire', 'tarde-pronto',
     'misma-melodia', 'esconder-casa',
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
   // Cada grupo, con su color y su dibujo (js/dibujos.js); el índice y las lecciones los usan
@@ -43,6 +44,7 @@ window.MusicaApp = {
       'estilo-jazz': ['esqueleto', 'apuntar'], 'estilo-autor': ['decimas'],
       'cambia-bajo': ['acorde'], 'linea-baja': ['tercera'], 'dos-salidas': ['esqueleto'], arpa: ['armonicos'],
       'abrir-acorde': ['acorde'], ganzua: ['dominante'], cuartas: ['tercera'], 'casas-libres': ['modo-mi'],
+      rodear: ['apuntar'], 'caja-vecina': ['pentatonica'], 'tres-pisos': ['pentatonica'], 'tarde-pronto': ['pregunta'],
       disfraces: ['tres-notas'], 'mapa-solo': ['disfraces'], 'misma-melodia': ['acorde'], 'esconder-casa': ['figura']
     }
   },
