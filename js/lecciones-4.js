@@ -416,19 +416,7 @@
       } },
       { crear(cj) {
         cj.insertAdjacentHTML('beforeend', p('Monta tu rueda: pulsa las paradas en el orden que quieras y la app la repite para que toques encima.'));
-        const f = fila(cj), m = G.mastil(cj, { trastes: 12 }), zona = div(cj);
-        let mia = [2, 10, 7, 5], limpia = false, rd = null;
-        const poner = () => {
-          if (rd) rd.parar();
-          zona.innerHTML = '';
-          const ac = mia.map(parada);
-          rd = A.ruedas(zona, { tempo: 84, arpegio: true, ruedas: [{ nombre: () => nombres(ac), acordes: ac }], alElegir: r => mira(m)(r.acordes[0]), alAcorde: mira(m) });
-        };
-        PARADAS.forEach(([tr]) => f.appendChild(boton(`<span translate="no">${t('Traste {n1}', { n1: tr })}</span>`, () => {
-          mia = limpia && mia.length < 8 ? mia.concat(tr) : [tr]; limpia = true; poner();
-        })));
-        f.appendChild(boton('↺ <span>Empezar de cero</span>', () => { mia = [2]; limpia = true; poner(); }));
-        poner();
+        A.tuRueda(cj, { trastes: 12, inicial: [0, 4, 2, 1], opciones: PARADAS.map(([tr]) => ({ html: () => t('Traste {n1}', { n1: tr }), acorde: parada(tr) })) });
       } }
     ]
   });

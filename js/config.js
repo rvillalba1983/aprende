@@ -12,9 +12,11 @@ window.MusicaApp = {
     'quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi',
     'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota', 'dos-dedos', 'forma-mi',
     'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
-    'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas',
+    'cambia-bajo', 'linea-baja', 'dos-salidas', 'arpa',
+    'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas', 'disfraces', 'mapa-solo',
+    'misma-melodia', 'esconder-casa',
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
-  grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Ritmos que parecen raros', desde: 'tres-tres-dos' }, { nombre: 'Improvisar', desde: 'pentatonica' }, { nombre: 'Por estilos', desde: 'estilo-flamenco' }],
+  grupos: [{ nombre: 'Teoría', desde: 'quintas' }, { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo' }, { nombre: 'Ritmos que parecen raros', desde: 'tres-tres-dos' }, { nombre: 'Trucos de guitarrista', desde: 'cambia-bajo' }, { nombre: 'Improvisar', desde: 'pentatonica' }, { nombre: 'Crear canciones', desde: 'misma-melodia' }, { nombre: 'Por estilos', desde: 'estilo-flamenco' }],
 
   // «Hoy te propongo» (propuesta.js común): qué conviene saber antes de cada lección. Al añadir una lección,
   // apuntar aquí las suyas; sin apuntar, puede salir desde el primer día.
@@ -27,7 +29,9 @@ window.MusicaApp = {
       'cinco-golpes': ['modo-mi'], 'pulgar-solo': ['esqueleto', 'tres-tres-dos'],
       apuntar: ['pentatonica', 'acorde'], pregunta: ['pentatonica'], 'nota-mala': ['pentatonica'], 'nota-fija': ['acorde'], 'tres-notas': ['pentatonica'],
       'estilo-flamenco': ['modo-mi'], 'estilo-blues': ['pentatonica', 'tercera'], 'estilo-son': ['tres-notas'],
-      'estilo-jazz': ['esqueleto', 'apuntar'], 'estilo-autor': ['decimas']
+      'estilo-jazz': ['esqueleto', 'apuntar'], 'estilo-autor': ['decimas'],
+      'cambia-bajo': ['acorde'], 'linea-baja': ['tercera'], 'dos-salidas': ['esqueleto'], arpa: ['armonicos'],
+      disfraces: ['tres-notas'], 'mapa-solo': ['disfraces'], 'misma-melodia': ['acorde'], 'esconder-casa': ['figura']
     }
   },
 

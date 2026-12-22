@@ -298,3 +298,30 @@ b { font-weight: 700; }
 
 /* Tira de ritmo (tira-ritmo.css común): colores de la pizarra */
 .tira-r { --tira-fondo: var(--panel2); --tira-texto: var(--suave); --tira-sobre: var(--pizarra); --tira-acento: var(--amarilla); --tira-grave: var(--azul); --tira-aviso: var(--rosa); --tira-luz: var(--tiza); }
+
+/* El dibujo de una melodía (contorno, piezas.js): más alto es más agudo; más ancho, más larga */
+.contorno { position: relative; height: var(--alto, 120px); max-width: 620px; margin: 12px 0; direction: ltr; border-bottom: 1px dashed var(--borde); }
+.contorno i { position: absolute; height: 24px; display: grid; place-items: center; overflow: hidden; border-radius: 7px; background: var(--amarilla); color: var(--pizarra); font: 700 .8rem 'DM Sans', sans-serif; }
+.contorno .crece { background: var(--verde); }
+.contorno .cima, .contorno .disfraz { background: var(--rosa); }
+.contorno .vuelve { background: var(--azul); }
+.contorno .ahora { outline: 3px solid var(--tiza); outline-offset: 1px; }
+.contorno + .contorno { margin-top: -4px; }
+
+/* El mapa de un solo: cuatro casillas con su altura */
+.mapa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 620px; margin: 12px 0; direction: ltr; }
+.mapa button { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 120px; padding: 8px 6px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel2); color: var(--tiza); font-weight: 700; }
+.mapa button i { display: block; width: 100%; height: calc(var(--n) * 24px); border-radius: 6px; background: var(--amarilla); transition: height .2s; }
+.mapa button span { overflow-wrap: anywhere; font-size: .9rem; }
+.mapa button.ahora { outline: 3px solid var(--tiza); outline-offset: 1px; }
+.mapita { display: inline-flex; align-items: flex-end; gap: 4px; height: 48px; direction: ltr; }
+.mapita i { width: 18px; height: calc(var(--n) * 15px); border-radius: 4px; background: var(--amarilla); }
+.opcion-b.bien .mapita i, .opcion-b.mal .mapita i { background: var(--pizarra); }
+
+/* Una nota de la melodía y los acordes que la aceptan */
+.vestir { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 620px; margin: 12px 0; direction: ltr; }
+.vestir > div { display: grid; gap: 6px; align-content: start; }
+.vestir .nota-v { padding: 8px 0; border-radius: 10px; background: var(--amarilla); color: var(--pizarra); font-weight: 700; text-align: center; }
+.vestir .nota-v.ahora { outline: 3px solid var(--tiza); outline-offset: 1px; }
+.vestir button { min-height: 44px; padding: 4px 2px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel2); color: var(--tiza); font-weight: 700; }
+.vestir button.activo { background: var(--azul); border-color: var(--azul); color: var(--pizarra); }

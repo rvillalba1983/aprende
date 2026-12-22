@@ -5,6 +5,7 @@
  * Guitarra.midi(c, t)                  nota MIDI de la cuerda c en el traste t
  * Guitarra.nota(pc, bemol)             nombre de nota en la notación elegida, en <b class="nn">
  * Guitarra.acorde(pc, q, bemol)        nombre de acorde (Acordes.escribir) en <b class="nn">
+ *                                      q = 'm/7': con otro bajo (la nota 7, Sol) -> Lam/Sol
  * Guitarra.postura(pc, q)              [6ª … 1ª] trastes (-1 = no se toca): abierta si la hay, si no con cejilla
  * Guitarra.pulsar(midi, o)             una nota de cuerda pulsada
  * Guitarra.rasguear(postura, o)        la postura rasgueada (o.arriba, o.t, o.vol)
@@ -28,7 +29,8 @@ window.Guitarra = (function () {
   function nombreAcorde(pc, q, bemol) {
     q = q || '';
     if (bemol == null) bemol = /^m(?!aj)/.test(q) ? (mod(pc) === 3 || mod(pc) === 10) : bemolDe(pc);
-    return nombreNota(pc, bemol) + (q === 'dim' ? '°' : q);
+    // con otro bajo, la calidad termina en «/» y su número: 'm/7' en La = Lam/Sol
+    return nombreNota(pc, bemol) + (q === 'dim' ? '°' : q.replace(/\/(\d+)$/, (m, b) => '/' + nombreNota(+b, bemol || bemolAcorde(pc, q))));
   }
   const acorde = (pc, q, bemol) => `<b class="nn">${nombreAcorde(pc, q, bemol)}</b>`;
 
@@ -157,11 +159,14 @@ window.Guitarra = (function () {
     g.gain.linearRampToValueAtTime(o.vol || 0.28, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0008, t + (o.dur || 2.8));
     g.connect(M.salida);
+    const osc = [];
     [[1, 1], [2, 0.08], [3, 0.03]].forEach(([k, a]) => {
       const os = ctx.createOscillator(); os.type = 'sine'; os.frequency.value = f * k;
       const ga = ctx.createGain(); ga.gain.value = a;
       os.connect(ga); ga.connect(g); os.start(t); os.stop(t + (o.dur || 2.8) + 0.1);
+      osc.push(os);
     });
+    return { parar() { try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); osc.forEach(x => x.stop(ctx.currentTime + 0.2)); } catch (e) {} } };
   }
 
   // ---------- mástil ----------
