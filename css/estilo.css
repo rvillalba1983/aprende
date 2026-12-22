@@ -13,6 +13,9 @@
   --madera: #2B2219;
   --sombra: 0 10px 30px rgba(0, 0, 0, .35);
   --radio: 16px;
+  --volver-fondo: var(--panel2);   /* botón «Volver arriba» (musica-comun) */
+  --volver-tinta: var(--amarilla);
+  --volver-borde: var(--amarilla);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -162,7 +165,7 @@ b { font-weight: 700; }
 .rueda .centro { fill: var(--amarilla); font: 700 26px 'Fraunces', serif; text-anchor: middle; }
 .doble { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .doble.rueda-izq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-@media (max-width: 760px) { .doble, .doble.rueda-izq { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .doble, .doble.rueda-izq { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- piezas de las lecciones ---------- */
 .tira-escala { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
