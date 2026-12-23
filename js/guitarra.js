@@ -2,7 +2,8 @@
  * guitarra.js — Aprende: la guitarra dibujada y sonando (nivel 3).
  *
  * Guitarra.AIRE[c]                     MIDI de cada cuerda al aire (c = 1 aguda … 6 grave), afinación normal
- * Guitarra.midi(c, t)                  nota MIDI de la cuerda c en el traste t
+ * Guitarra.midi(c, t, aire)            nota MIDI de la cuerda c en el traste t
+ * Guitarra.afinada(postura, aire)      la misma postura en otra afinación (aire como AIRE): suena y se dibuja en ella
  * Guitarra.nota(pc, bemol)             nombre de nota en la notación elegida, en <b class="nn">
  * Guitarra.acorde(pc, q, bemol)        nombre de acorde (Acordes.escribir) en <b class="nn">
  *                                      q = 'm/7': con otro bajo (la nota 7, Sol) -> Lam/Sol
@@ -11,7 +12,7 @@
  * Guitarra.rasguear(postura, o)        la postura rasgueada (o.arriba, o.t, o.vol)
  * Guitarra.bordon([midi…], o)          notas al aire pulsadas en ciclo (o.vol, o.ciclo) -> {parar}
  * Guitarra.armonico(midi, o)           un armónico (campana suave)
- * Guitarra.mastil(caja, o)             mástil en SVG -> {marcar, limpiar, linea, destello, postura}
+ * Guitarra.mastil(caja, o)             mástil en SVG -> {marcar, limpiar, linea, destello, postura, afinar(aire)}
  * Guitarra.rueda(caja, o)              círculo de quintas en SVG -> {iluminar, ventana, limpiar}
  */
 window.Guitarra = (function () {
@@ -21,7 +22,8 @@ window.Guitarra = (function () {
   const SVG = 'http://www.w3.org/2000/svg';
   const mod = n => ((n % 12) + 12) % 12;
 
-  const midi = (c, t) => AIRE[c] + t;
+  const midi = (c, t, aire) => (aire || AIRE)[c] + t;
+  const afinada = (p, aire) => { p = p.slice(); p.aire = aire; return p; };
   // Bemoles en las tonalidades de bemoles; Fa♯ y Do♯ con sostenido
   function bemolDe(pc) { pc = mod(pc); return pc === 1 || pc === 3 || pc === 8 || pc === 10; }
   function nombreNota(pc, bemol) { return M.notas.clase(mod(pc), bemol == null ? bemolDe(pc) : bemol); }
@@ -64,7 +66,7 @@ window.Guitarra = (function () {
     return forma.map(x => x < 0 ? X : x + f);
   }
   // postura [6ª…1ª] -> [{c, t, midi}]
-  function puntosDe(p) { return p.map((t, i) => t < 0 ? null : { c: 6 - i, t, midi: midi(6 - i, t) }).filter(Boolean); }
+  function puntosDe(p) { return p.map((t, i) => t < 0 ? null : { c: 6 - i, t, midi: midi(6 - i, t, p.aire) }).filter(Boolean); }
 
   // ---------- sonido ----------
   // Guitarra española de verdad (Lito, 20-dic: «pon cuerdas de guitarra española»): muestras de cuerdas
@@ -180,6 +182,7 @@ window.Guitarra = (function () {
   function mastil(caja, o) {
     o = o || {};
     const T = o.trastes || 12;
+    let aire = AIRE;                          // la afinación en la que suena al tocarlo
     const W = 64, H = 30, IZQ = 62, ARR = 22;
     const ancho = IZQ + T * W + 16, alto = ARR + 5 * H + 30;
     const x = t => t === 0 ? IZQ - 24 : IZQ + (t - 0.5) * W;
@@ -209,7 +212,7 @@ window.Guitarra = (function () {
       const r = el('rect', { x: t === 0 ? IZQ - 44 : IZQ + (t - 1) * W, y: y(c) - H / 2, width: t === 0 ? 44 : W, height: H, class: 'zona' }, zonas);
       r.addEventListener('pointerdown', ev => {
         ev.preventDefault();
-        const m = midi(c, t);
+        const m = midi(c, t, aire);
         if (o.sonar !== false) pulsar(m);
         destello(c, t);
         if (o.alPulsar) o.alPulsar(c, t, m);
@@ -256,12 +259,13 @@ window.Guitarra = (function () {
     // marca una postura: o.textos (nota | grado | null), o.clases {c: clase}
     function marcarPostura(p, op) {
       op = op || {};
+      aire = p.aire || AIRE;
       const bm = op.bemol != null ? op.bemol : p.acorde ? bemolAcorde(p.acorde[0], p.acorde[1]) : undefined;
       const ls = puntosDe(p).map(q => ({ c: q.c, t: q.t, texto: op.texto ? op.texto(q) : nombreNota(q.midi, bm), clase: (op.clase && op.clase(q)) || '' }));
       marcar(ls, op);
       p.forEach((t, i) => { if (t < 0) { const g = el('text', { x: IZQ - 24, y: y(6 - i) + 5, class: 'muda' }, capa); g.textContent = '×'; } });
     }
-    return { marcar, limpiar, linea, destello, postura: marcarPostura, svg, punto: (c, t) => puntos.get(c + ':' + t) };
+    return { marcar, limpiar, linea, destello, postura: marcarPostura, afinar: a => { aire = a || AIRE; }, svg, punto: (c, t) => puntos.get(c + ':' + t) };
   }
 
   // ---------- círculo de quintas ----------
@@ -324,5 +328,5 @@ window.Guitarra = (function () {
     return { iluminar, limpiar, ventana: ponerVentana, texto, svg };
   }
 
-  return { cargar, bordon, bemolAcorde, AIRE, midi, nota, nombreNota, acorde, nombreAcorde, bemolDe, postura, puntosDe, pulsar, rasguear, notas, armonico, mastil, rueda, ORDEN, mod };
+  return { cargar, bordon, bemolAcorde, AIRE, midi, afinada, nota, nombreNota, acorde, nombreAcorde, bemolDe, postura, puntosDe, pulsar, rasguear, notas, armonico, mastil, rueda, ORDEN, mod };
 })();

@@ -12,13 +12,15 @@ window.MusicaApp = {
     'quintas', 'acorde', 'relativo', 'armonicos', 'tercera', 'dominante', 'figura', 'modo-mi',
     'una-cuerda', 'cinco-sitios', 'cinco-formas', 'septimas', 'casa-salon', 'otro-muelle', 'prestados', 'termometro',
     'un-dedo', 'cejilla-un-dedo', 'decimas', 'esqueleto', 'una-nota', 'dos-dedos', 'forma-mi',
-    'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo',
+    'tres-tres-dos', 'tres-contra-cuatro', 'el-doce', 'dos-a-la-vez', 'compas-cojo', 'cinco-golpes', 'pulgar-solo', 'tremolo-picado',
     'cambia-bajo', 'linea-baja', 'dos-salidas', 'abrir-acorde', 'ganzua', 'cuartas', 'casas-libres', 'arpa',
-    'campanelas', 'voz-canta', 'bajo-anda', 'dos-guitarras', 'medio-acorde',
+    'campanelas', 'voz-canta', 'bajo-anda', 'dos-guitarras', 'medio-acorde', 'otra-afinacion',
     'pentatonica', 'apuntar', 'pregunta', 'la-casa', 'nota-mala', 'nota-fija', 'tres-notas', 'disfraces', 'mapa-solo', 'contar-cancion', 'donde-empieza',
     'rodear', 'caja-vecina', 'tres-pisos', 'cuerda-aire', 'tarde-pronto',
-    'misma-melodia', 'esconder-casa', 'reloj-acordes', 'habla-canta', 'puente', 'subir-tono', 'rueda-prestada', 'tres-compases', 'taller',
+    'misma-melodia', 'esconder-casa', 'reloj-acordes', 'habla-canta', 'puente', 'subir-tono', 'rueda-prestada', 'tres-compases', 'acento-letra', 'taller',
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
+  // Solo en español (se apoyan en la sílaba fuerte de las palabras): en los demás idiomas no aparecen
+  soloEs: ['acento-letra'],
   // Cada grupo, con su color y su dibujo (js/dibujos.js); el índice y las lecciones los usan.
   // `sinManos`: en sus lecciones no se trabaja la mano, y no sale «Verme las manos»
   grupos: [
@@ -50,7 +52,8 @@ window.MusicaApp = {
       campanelas: ['una-cuerda'], 'voz-canta': ['acorde'], 'bajo-anda': ['esqueleto'], 'dos-guitarras': ['figura'], 'medio-acorde': ['tres-tres-dos'],
       disfraces: ['tres-notas'], 'mapa-solo': ['disfraces'], 'misma-melodia': ['acorde'], 'esconder-casa': ['figura'],
       'contar-cancion': ['rodear'], 'donde-empieza': ['pregunta'], 'habla-canta': ['misma-melodia'], puente: ['casa-salon'],
-      'subir-tono': ['dominante', 'figura'], 'rueda-prestada': ['misma-melodia'], 'tres-compases': ['reloj-acordes'], taller: ['habla-canta', 'disfraces']
+      'subir-tono': ['dominante', 'figura'], 'rueda-prestada': ['misma-melodia'], 'tres-compases': ['reloj-acordes'], taller: ['habla-canta', 'disfraces'],
+      'tremolo-picado': ['el-doce'], 'otra-afinacion': ['figura'], 'acento-letra': ['donde-empieza']
     }
   },
 
