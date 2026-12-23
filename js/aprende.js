@@ -6,7 +6,7 @@
  * Aprende.leccion({id, titulo, resumen, para, pasos: [{titulo, crear(caja)}…]})
  *     para = {escena, como, podras: […], oir: {texto, fn}, vals: () => {n1…}}: ficha «¿Para qué te sirve?»
  *     encima de los pasos (Lito, 20-dic: que se entienda la utilidad de cada tema).
- *     Cada lección lleva «Verme las manos» (espejo.js común): la cámara en directo, pegada arriba, sin grabar.
+ *     Las lecciones donde se toca llevan «Verme las manos» (espejo.js común): la cámara en directo, pegada arriba, sin grabar.
  *     Cada lección se apunta en Musica.registrar y sale en la página con sus 4 pasos:
  *     Descubre · Mira y escucha · Reto · Úsalo. El paso se crea la primera vez que se abre.
  * Aprende.reto(caja, {id, rondas, sinMicro, pregunta(i) -> {texto, tipo:'nota'|'opcion', respuesta, opciones, sonar}})
@@ -56,6 +56,8 @@ window.Aprende = (function () {
   const PASOS = ['Descubre', 'Mira y escucha', 'Reto', 'Úsalo'];
   // el número sale del orden de config.js: al añadir lecciones a un grupo se renumeran solas
   const numero = id => (M.APP.herramientas || []).indexOf(id) + 1;
+  // el grupo de una lección: el último que empieza antes o en ella
+  const grupoDe = id => (M.APP.grupos || []).filter(g => numero(g.desde) <= numero(id)).pop() || {};
   // contador del grupo en el índice: superadas / todas (solo el total mientras no hay ninguna)
   function contar(g) {
     if (!g) return;
@@ -70,7 +72,7 @@ window.Aprende = (function () {
       resumen: L.resumen,
       crear(caja) {
         caja.innerHTML = `<div class="para-caja"></div><div class="espejo-fila"></div><div class="con-espejo"><div class="pasos" role="tablist"></div><div class="paneles"></div></div>`;
-        if (window.Espejo) Espejo.boton(caja.querySelector('.espejo-fila'), caja.querySelector('.con-espejo'));   // verse las manos (espejo.js común)
+        if (window.Espejo && !grupoDe(L.id).sinManos) Espejo.boton(caja.querySelector('.espejo-fila'), caja.querySelector('.con-espejo'));   // verse las manos (espejo.js común)
         if (L.para) para(caja.querySelector('.para-caja'), L.para);
         const barra = caja.querySelector('.pasos'), paneles = caja.querySelector('.paneles');
         const hechos = [];
