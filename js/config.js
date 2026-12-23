@@ -19,14 +19,15 @@ window.MusicaApp = {
     'rodear', 'caja-vecina', 'tres-pisos', 'cuerda-aire', 'tarde-pronto',
     'misma-melodia', 'esconder-casa', 'reloj-acordes', 'habla-canta', 'puente', 'subir-tono', 'rueda-prestada', 'tres-compases', 'taller',
     'estilo-flamenco', 'estilo-blues', 'estilo-son', 'estilo-jazz', 'estilo-autor'],
-  // Cada grupo, con su color y su dibujo (js/dibujos.js); el índice y las lecciones los usan
+  // Cada grupo, con su color y su dibujo (js/dibujos.js); el índice y las lecciones los usan.
+  // `sinManos`: en sus lecciones no se trabaja la mano, y no sale «Verme las manos»
   grupos: [
-    { nombre: 'Teoría', desde: 'quintas', color: '#F2C94C', icono: DibujosGrupo.buho },
+    { nombre: 'Teoría', desde: 'quintas', sinManos: true, color: '#F2C94C', icono: DibujosGrupo.buho },
     { nombre: 'Pocos dedos, mucho acorde', desde: 'un-dedo', color: '#F0865F', icono: DibujosGrupo.dedo },
     { nombre: 'Ritmos que parecen raros', desde: 'tres-tres-dos', color: '#84BEE0', icono: DibujosGrupo.pulpo },
     { nombre: 'Trucos de guitarrista', desde: 'cambia-bajo', color: '#C3A0F0', icono: DibujosGrupo.conejo },
     { nombre: 'Improvisar', desde: 'pentatonica', color: '#A9D65C', icono: DibujosGrupo.gato },
-    { nombre: 'Crear canciones', desde: 'misma-melodia', color: '#F28FC4', icono: DibujosGrupo.gallina },
+    { nombre: 'Crear canciones', desde: 'misma-melodia', sinManos: true, color: '#F28FC4', icono: DibujosGrupo.gallina },
     { nombre: 'Por estilos', desde: 'estilo-flamenco', color: '#4FCFC0', icono: DibujosGrupo.guitarra }],
 
   // «Hoy te propongo» (propuesta.js común): qué conviene saber antes de cada lección. Al añadir una lección,
