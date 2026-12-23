@@ -66,6 +66,23 @@ window.Aprende = (function () {
     const n = g.querySelectorAll('.ind.hecha').length, de = g.querySelectorAll('.ind').length;
     g.querySelector('.ind-g-n').textContent = n ? n + '/' + de : de;
   }
+  // lo superado se marca en el índice sin esperar a que la lección se abra (montar.js las crea de una en una)
+  const superada = id => { const pr = progreso.get(id); return !!pr && pr.aciertos >= Math.ceil(pr.de * 0.8); };
+  function marcarIndice(id) {
+    const ind = document.querySelector(`#indice a[href="#h-${id}"]`);
+    if (!ind) return;
+    ind.classList.toggle('hecha', superada(id));
+    contar(ind.closest('.ind-g'));
+  }
+  M.on('montado', d => d.ids.forEach(marcarIndice));
+  M.on('progreso', d => marcarIndice(d.id));
+  // «Hoy te propongo» con un reto pendiente: directo al reto, aunque la lección aún no se haya abierto
+  const abridores = {};
+  let alReto = null;
+  M.on('propuesta', d => { if (d.tipo !== 'reto') return; if (abridores[d.id]) abridores[d.id](2); else alReto = d.id; });
+  // al cambiar de lección se calla todo, como al salir de la app
+  M.on('seccion', d => { if (d.antes) M.emitir('oculta'); });
+
   function leccion(L) {
     M.registrar({
       id: L.id,
@@ -102,20 +119,12 @@ window.Aprende = (function () {
             }
           }
         }
-        function marca() {
-          const pr = progreso.get(L.id);
-          const b = barra.children[2];
-          if (b) b.classList.toggle('superado', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
-          const ind = document.querySelector(`#indice a[href="#h-${L.id}"]`);
-          if (ind) {
-            ind.classList.toggle('hecha', !!(pr && pr.aciertos >= Math.ceil(pr.de * 0.8)));
-            contar(ind.closest('.ind-g'));
-          }
-        }
+        const marca = () => { const b = barra.children[2]; if (b) b.classList.toggle('superado', superada(L.id)); };
         M.on('progreso', d => { if (d.id === L.id) marca(); });
-        M.on('propuesta', d => { if (d.id === L.id && d.tipo === 'reto') abrir(2); });   // «Hoy te propongo»: directo al reto
-        setTimeout(marca, 0);
-        abrir(0);
+        marca();
+        abridores[L.id] = abrir;
+        abrir(alReto === L.id ? 2 : 0);
+        alReto = null;
       }
     });
   }

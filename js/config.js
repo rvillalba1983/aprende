@@ -32,6 +32,9 @@ window.MusicaApp = {
     { nombre: 'Crear canciones', desde: 'misma-melodia', sinManos: true, color: '#F28FC4', icono: DibujosGrupo.gallina },
     { nombre: 'Por estilos', desde: 'estilo-flamenco', color: '#4FCFC0', icono: DibujosGrupo.guitarra }],
 
+  // Se ve una lección cada vez (una-a-una.js común), no las setenta y tantas en una página
+  unaAUna: { volver: 'Todas las lecciones', progreso: 'progreso-lecciones' },
+
   // «Hoy te propongo» (propuesta.js común): qué conviene saber antes de cada lección. Al añadir una lección,
   // apuntar aquí las suyas; sin apuntar, puede salir desde el primer día.
   propuesta: {
