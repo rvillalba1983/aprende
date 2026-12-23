@@ -43,7 +43,8 @@ b { font-weight: 700; }
 
 /* ---------- cabecera ---------- */
 .hero { position: relative; padding: 46px 0 8px; overflow: hidden; }
-.hero-texto { position: relative; z-index: 1; max-width: 640px; }
+.hero-texto { position: relative; z-index: 1; }
+@media (min-width: 821px) { .hero .hero-texto > * { max-width: min(600px, 100% - 350px); } }   /* sin pisar el dibujo */
 .kicker { margin: 0 0 6px; text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; color: var(--amarilla); font-weight: 700; }
 .hero h1 { font-size: clamp(3.2rem, 11vw, 6rem); font-weight: 700; letter-spacing: -.03em; font-style: italic; }
 .lema { max-width: 34em; color: var(--suave); margin: 10px 0 14px; font-size: 1.06rem; }
