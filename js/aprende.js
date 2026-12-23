@@ -55,6 +55,8 @@ window.Aprende = (function () {
   // ---------- lección ----------
   const PASOS = ['Descubre', 'Mira y escucha', 'Reto', 'Úsalo'];
   // el número sale del orden de config.js: al añadir lecciones a un grupo se renumeran solas
+  // las de `soloEs` dependen de cómo suena el español: en los demás idiomas no salen ni cuentan
+  if (window.I18N && I18N.lang !== 'es') M.APP.herramientas = M.APP.herramientas.filter(id => !(M.APP.soloEs || []).includes(id));
   const numero = id => (M.APP.herramientas || []).indexOf(id) + 1;
   // el grupo de una lección: el último que empieza antes o en ella
   const grupoDe = id => (M.APP.grupos || []).filter(g => numero(g.desde) <= numero(id)).pop() || {};
