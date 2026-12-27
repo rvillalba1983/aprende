@@ -24,7 +24,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/dependency-review-action@v5
         with: {fail-on-severity: high}
-        continue-on-error: true   # necesita el «dependency graph» activado; sin él solo avisa
   detectar:
     runs-on: ubuntu-latest
     outputs: {langs: '${{ steps.l.outputs.langs }}'}
